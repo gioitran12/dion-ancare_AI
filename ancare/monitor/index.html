@@ -1,0 +1,2649 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ancare · Giám sát Camera AI</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#111719;color:#edf3f2;font:15px Inter,Arial,sans-serif}main{max-width:1550px;margin:auto;padding:3vh 3vw}header,nav,.foot,.act-bar,.zone-tools{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #374142;padding-bottom:16px}strong{color:#8ee4cb;font-size:21px}h1{font-size:clamp(26px,3.6vw,40px);margin:24px 0 16px}nav{flex-wrap:wrap}.nav-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}button{cursor:pointer;font:inherit;border:1px solid #526362;background:transparent;color:#dae9e7;padding:8px 13px;border-radius:6px;display:inline-flex;align-items:center;gap:7px}button:disabled{opacity:.42;cursor:not-allowed}button[aria-pressed=true]{background:#bbf4df;color:#112c25;border-color:#bbf4df}button.accent{border-color:#f59e0b;color:#fde68a;background:rgba(245,158,11,.12)}button.accent:hover{background:rgba(245,158,11,.22)}button.sm{padding:4px 9px;font-size:12px}button.warn{border-color:#c87a5b;color:#ffb89c}button.ok{background:#296050;border-color:#49a286;color:#ecfff8}button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nav-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.seg-wrap{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border-radius:8px;background:#161e20;border:1px solid #354548;font-size:13px;color:#b6c8c6}.seg-group{display:inline-flex;border-radius:6px;background:#0e1416;padding:2px;gap:2px}.seg-btn{padding:4px 10px;font-size:12px;border:none;border-radius:5px;color:#9eb3b0;background:transparent}.seg-btn:hover{color:#edf3f2}.seg-btn.seg-silent[aria-pressed=true]{background:#1e3a46;color:#7dd3fc}.seg-btn.seg-sound[aria-pressed=true]{background:#7f1d1d;color:#fecaca}.seg-btn.seg-off[aria-pressed=true]{background:#253336;color:#dbeae8}.seg-btn.seg-on[aria-pressed=true]{background:#dc2626;color:#fff}.seg-btn.seg-on:not([aria-pressed=true]){color:#fca5a5}.seg-wrap.flash-hint{border-color:#fbbf24;box-shadow:0 0 0 2px rgba(251,191,36,.35)}.sub-strip{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#161e20;border:1px solid #2b383b}.sub-strip.show{display:flex}.sub-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 5px;border-radius:999px;background:#1f2a2d;border:1px solid #3a4a4e;font-size:13px;color:#edf3f2;cursor:pointer}.sub-pill:hover{border-color:#8ee4cb}.sub-pill img,.sub-av{width:24px;height:24px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-weight:700;font-size:12px;color:#10181a;flex-shrink:0}.sub-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:18px;margin:16px 0 28px}.grid.focused{grid-template-columns:1fr}.grid.focused article:not(.zoomed){display:none}article{background:#1b2325;border:1px solid #354245;border-radius:10px;overflow:hidden}article.zoomed .screen{aspect-ratio:auto;height:min(70vh,calc((100vw - 6vw)*9/16));min-height:380px}article:fullscreen{display:flex;flex-direction:column;background:#080e0f;border:none;border-radius:0}article:fullscreen .screen{flex:1;height:auto;aspect-ratio:auto}article:fullscreen .foot,article:fullscreen .act-bar,article:fullscreen .zone-tools{background:#151d1f}.screen{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:#080e0f;color:#bdc8c7;text-align:center;overflow:hidden;user-select:none}.screen canvas{width:100%;height:100%;object-fit:contain;grid-area:1/1;display:block;touch-action:none}.screen .msg{grid-area:1/1;padding:16px}.screen.editing canvas{cursor:crosshair}.screen.can-pan canvas{cursor:grab}.screen.panning canvas{cursor:grabbing}.cam-ctrls{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:5}.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:8px;border:1px solid rgba(187,244,223,.28);background:rgba(11,17,19,.74);color:#e6f6f2;backdrop-filter:blur(4px);transition:background .15s,border-color .15s}.icon-btn:hover{background:rgba(28,45,49,.92);border-color:#8ee4cb}.icon-btn[aria-pressed=true]{background:#bbf4df;color:#112c25;border-color:#bbf4df}.icon-btn svg{width:18px;height:18px}
+.eptz-hud{position:absolute;left:10px;bottom:10px;z-index:6;display:none;align-items:flex-end;gap:8px;pointer-events:auto}.eptz-hud.open{display:flex}.eptz-bar{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:9px;background:rgba(11,17,19,.82);border:1px solid rgba(187,244,223,.28);backdrop-filter:blur(6px)}.eptz-bar button{padding:3px 7px;font-size:12px;border-radius:6px;min-width:26px;justify-content:center}.eptz-lvl{font-size:12px;font-weight:700;color:#8ee4cb;min-width:50px;text-align:center}.eptz-pad{display:grid;grid-template-columns:repeat(3,24px);grid-template-rows:repeat(3,24px);gap:2px;padding:4px;border-radius:9px;background:rgba(11,17,19,.82);border:1px solid rgba(187,244,223,.28);backdrop-filter:blur(6px)}.eptz-pad button{padding:0;width:24px;height:24px;justify-content:center;font-size:12px;border-radius:5px;border-color:rgba(187,244,223,.22)}
+.hw-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 14px 8px;border-top:1px solid #263235;background:#151d1f}.hw-grp{display:inline-flex;align-items:center;gap:4px;padding-right:6px;border-right:1px solid #2a373a}.hw-grp:last-of-type{border-right:none;padding-right:0}.hw-btn{padding:5px 8px;font-size:12px;border-radius:7px;gap:4px}.hw-btn svg{width:14px;height:14px}.hw-btn.active-audio{background:rgba(56,189,248,.22);border-color:#38bdf8;color:#bae6fd}.hw-btn.active-talk{background:rgba(34,197,94,.24);border-color:#4ade80;color:#dcfce7;box-shadow:0 0 0 2px rgba(74,222,128,.22)}.hw-btn.active-strobe{background:linear-gradient(90deg,rgba(239,68,68,.35),rgba(59,130,246,.35));border-color:#f87171;color:#fff;animation:strobePulse 1s infinite}.hw-btn.active-siren{background:rgba(244,63,94,.28);border-color:#fb7185;color:#ffe4e6}.hw-btn.active-light{background:rgba(250,204,21,.22);border-color:#facc15;color:#fef08a}.hw-btn.is-locked{opacity:.38;border-style:dashed;border-color:#d97706;cursor:not-allowed}.hw-btn.panic{border-color:#ef4444;color:#fca5a5;background:rgba(239,68,68,.12)}.hw-btn.panic.active-panic{background:#dc2626;border-color:#fca5a5;color:#fff}.hw-vu{width:34px;height:6px;border-radius:999px;background:#0c1214;border:1px solid #304044;overflow:hidden;display:none;align-self:center}.hw-vu.show{display:block}.hw-vu i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#4ade80,#facc15,#f43f5e);transition:width 60ms linear}.hw-status{font-size:12px;color:#9eb3b0;flex-basis:100%;margin-top:2px}.hw-status:empty{display:none}.hw-status.err{color:#fca5a5}.hw-status.ok{color:#8ee4cb}
+.global-lock-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#161e20;border:1px solid #2b383b;font-size:13px}.global-lock-bar .gl-lbl{color:#9eb3b0;font-size:12px;font-weight:600}.hw-lock-bar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:6px 14px 8px;background:#12191b;border-top:1px solid #222d30;font-size:11px}.hw-lock-bar .lk-lbl{color:#8fa3a1;margin-right:2px}.lock-chip{padding:3px 8px;font-size:11px;border-radius:999px;gap:4px;border:1px solid #39484b;background:#172022;color:#b6c8c6}.lock-chip svg{width:12px;height:12px}.lock-chip:hover{border-color:#8ee4cb;color:#edf3f2}.lock-chip.locked{background:rgba(245,158,11,.20);border-color:#f59e0b;color:#fde68a;font-weight:600}.lock-chip.auto-on{background:rgba(16,185,129,.22);border-color:#34d399;color:#a7f3d0;font-weight:600}.lock-div{width:1px;height:18px;background:#2d3b3e;margin:0 3px}
+.hw-drawer{display:none;flex-direction:column;gap:10px;padding:10px 14px 12px;background:#12191b;border-top:1px solid #283538}.hw-drawer.open{display:flex}.hw-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#b6c8c6}.hw-row label{color:#9eb3b0;min-width:86px}.hw-row select,.hw-row input[type=range]{background:#0d1315;color:#edf3f2;border:1px solid #415255;border-radius:6px;padding:4px 7px;font:inherit;font-size:12px}.hw-row input[type=range]{padding:0;accent-color:#8ee4cb;width:96px}
+@keyframes strobePulse{0%,100%{box-shadow:0 0 0 1px rgba(239,68,68,.75)}50%{box-shadow:0 0 0 2px rgba(59,130,246,.85)}}.foot{padding:12px 14px 8px;flex-wrap:wrap}.foot b{font-size:17px}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:#2a373a;color:#a8d5cb}.act-bar{padding:0 14px 12px;flex-wrap:wrap;justify-content:flex-start;gap:6px}.chip{font-size:12px;padding:3px 8px;border-radius:6px;background:#131a1c;border:1px solid #2e3b3e;color:#cfe2df}.chip.mon{border-color:rgba(251,191,36,.45);color:#fde68a}.zone-tools{padding:8px 14px;background:#151d1f;border-top:1px solid #2d393c;flex-wrap:wrap;display:none}.zone-tools.open{display:flex}.zone-tools select,input[type=text],select.inp{background:#111719;color:#edf3f2;border:1px solid #4d5f62;border-radius:6px;padding:7px 10px;font:inherit;font-size:14px}small,time{color:#b6c8c6}.alarm{color:#ffb09e}li{padding:12px 0;border-bottom:1px solid #364144;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}ul{list-style:none;padding:0}h2{font-size:20px}.ev-media{display:flex;align-items:center;gap:10px}.thumb{width:112px;height:63px;object-fit:cover;border-radius:6px;border:1px solid #49595c;cursor:pointer;background:#080e0f}
+.modal{position:fixed;inset:0;background:rgba(5,10,11,.86);display:none;place-items:center;padding:18px;z-index:50;overflow-y:auto}.modal.open{display:grid}.modal-box{max-width:min(1180px,96vw);width:100%;background:#1b2325;border:1px solid #425154;border-radius:12px;overflow:hidden}.modal-box.sm-box{max-width:min(1060px,96vw)}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #354245;gap:10px}.modal-box > img{display:block;max-width:100%;max-height:80vh;margin:auto;background:#080e0f}
+.sub-body{display:grid;grid-template-columns:minmax(310px,1.1fr) minmax(290px,1fr);gap:18px;padding:16px;max-height:82vh;overflow-y:auto}.sub-panel{background:#141b1d;border:1px solid #2d3a3d;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}.sub-panel h3{margin:0;font-size:16px;color:#bbf4df;display:flex;align-items:center;justify-content:space-between;gap:8px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:#9eb3b0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.swatches{display:flex;gap:8px;align-items:center}.swatch{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}.swatch.active{border-color:#fff;box-shadow:0 0 0 2px #141b1d,0 0 0 4px #8ee4cb}.tabs{display:flex;gap:6px;border-bottom:1px solid #2b383b;padding-bottom:8px}.tabs button{padding:6px 10px;font-size:13px}.tab-pane{display:none;flex-direction:column;gap:10px}.tab-pane.active{display:flex}
+.cam-box{position:relative;aspect-ratio:4/3;background:#080e0f;border-radius:8px;overflow:hidden;border:1px solid #324043;display:grid;place-items:center}.cam-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.oval-guide{position:absolute;width:46%;height:74%;border:2px dashed rgba(251,191,36,.75);border-radius:50%;pointer-events:none;box-shadow:0 0 0 9999px rgba(8,14,15,.35)}.scan-msg{font-size:13px;min-height:18px}.scan-msg.ok{color:#8ee4cb}.scan-msg.err{color:#fca5a5}
+.track-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px;max-height:270px;overflow-y:auto}.track-card{background:#1b2427;border:1px solid #334245;border-radius:8px;padding:7px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}.track-card img{width:100%;height:105px;object-fit:cover;border-radius:6px;background:#090f11}.track-card small{font-size:11px}
+.sub-list{display:flex;flex-direction:column;gap:10px;max-height:540px;overflow-y:auto}.sub-card{background:#1b2427;border:1px solid #334245;border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:8px}.sub-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.sub-card-id{display:flex;align-items:center;gap:10px;min-width:0}.sub-card-id img,.sub-card-id .sub-av{width:42px;height:42px;font-size:16px}.sub-card-name{font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sample-strip{display:flex;gap:6px;flex-wrap:wrap}.sample-thumb{position:relative;width:44px;height:44px;border-radius:6px;overflow:hidden;border:1px solid #415155}.sample-thumb img{width:100%;height:100%;object-fit:cover;display:block}.sample-del{position:absolute;top:1px;right:1px;width:16px;height:16px;padding:0;border:none;border-radius:50%;background:rgba(10,16,18,.82);color:#fca5a5;font-size:11px;display:grid;place-items:center}
+.care-section{margin:8px 0 30px;padding:18px;border-radius:12px;background:#161e20;border:1px solid #2f3d40;display:flex;flex-direction:column;gap:16px}.care-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.care-head h2{margin:0;font-size:20px;color:#edf3f2}.care-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}input[type=date]{background:#111719;color:#edf3f2;border:1px solid #4d5f62;border-radius:6px;padding:6px 10px;font:inherit;font-size:13px}.gps-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:8px;background:#111719;border:1px solid #293639}.gps-bar small{color:#9eb3b0}.gps-btn{padding:4px 10px;font-size:12px;border-radius:999px}.gps-btn[aria-pressed=true]{background:#fde68a;color:#111719;border-color:#fbbf24}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.kpi-card{background:#1b2325;border:1px solid #303e41;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.kpi-card .k-lbl{font-size:12px;color:#9eb3b0}.kpi-card .k-val{font-size:22px;font-weight:700;color:#edf3f2}.kpi-card .k-sub{font-size:12px;color:#8ee4cb}.kpi-card .k-sub.warn{color:#fbbf24}.kpi-card .k-sub.high{color:#fda4af}.chart-card{background:#1b2325;border:1px solid #303e41;border-radius:10px;padding:14px}.chart-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.legend{display:flex;gap:14px;font-size:12px;color:#b6c8c6;align-items:center}.lg-dot{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px}.h24-bars{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;align-items:end;height:132px;padding-top:10px;border-bottom:1px solid #2e3b3e}.h24-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;position:relative}.h24-stack{width:100%;flex:1;position:relative;display:flex;align-items:flex-end;justify-content:center}.h24-base{position:absolute;bottom:0;width:82%;background:rgba(142,228,203,.24);border:1px dashed rgba(142,228,203,.45);border-bottom:none;border-radius:3px 3px 0 0}.h24-now{position:relative;width:58%;background:#fbbf24;border-radius:3px 3px 0 0;min-height:0;z-index:2}.h24-now.night{background:#fb7185}.h24-hr{font-size:10px;color:#8ea19f;margin-top:4px}.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}.ins-col{background:#1b2325;border:1px solid #303e41;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}.ins-col h3{margin:0;font-size:15px;color:#bbf4df;display:flex;align-items:center;justify-content:space-between}.drift-card,.sug-card{background:#131a1c;border:1px solid #2d3a3d;border-left:4px solid #8ee4cb;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}.drift-card.sev-high,.sug-card.prio-urgent{border-left-color:#f43f5e}.drift-card.sev-warning,.sug-card.prio-high{border-left-color:#fbbf24}.sug-card.prio-medium{border-left-color:#38bdf8}.badge-mini{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#263336;color:#d6e7e5}.sev-high .badge-mini,.prio-urgent .badge-mini{background:rgba(244,63,94,.2);color:#fda4af}.sev-warning .badge-mini,.prio-high .badge-mini{background:rgba(251,191,36,.18);color:#fde68a}.prio-medium .badge-mini{background:rgba(56,189,248,.18);color:#7dd3fc}.disclaimer{font-size:12px;color:#8fa3a1;border-top:1px solid #2b383b;padding-top:8px}
+@media(max-width:860px){.sub-body{grid-template-columns:1fr}}@media(max-width:760px){.grid{grid-template-columns:1fr}.h24-hr{font-size:9px}}
+</style><main><header><strong>Ancare</strong><small>Giám sát Camera AI đa thiết bị</small></header>
+<h1>Camera trực tiếp</h1>
+<nav>
+  <div class="nav-left">
+    <button data-mode="live" aria-pressed="true">Trực tiếp</button>
+    <button data-mode="ai" aria-pressed="false">Nhận diện AI</button>
+    <button type="button" id="btn-subjects" class="accent">
+      <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 17a4.5 4.5 0 0 1 7 0"/></svg>
+      <span id="btn-subjects-label">Quét mặt · Người theo dõi</span>
+    </button>
+    <button type="button" id="btn-monitored-only" aria-pressed="false" hidden>Chỉ hiện người theo dõi</button>
+  </div>
+  <div class="nav-right">
+    <div class="seg-wrap" id="global-alarm-wrap" title="Bật hoặc tắt báo động đồng loạt trên toàn bộ camera (các chức năng đang KHÓA CỨNG sẽ không bao giờ bị bật)">
+      <span>Báo động chung:</span>
+      <div class="seg-group" role="group" aria-label="Bật hoặc tắt báo động toàn bộ camera">
+        <button type="button" id="btn-stop-all-alarms" class="seg-btn seg-off" aria-pressed="true">Tắt hết</button>
+        <button type="button" id="btn-start-all-alarms" class="seg-btn seg-on" aria-pressed="false">Bật hết</button>
+      </div>
+    </div>
+    <small id="hint" style="display:none"></small>
+  </div>
+</nav>
+<div class="global-lock-bar" id="global-lock-bar">
+  <span class="gl-lbl">Khóa cứng toàn bộ (chặn bấm tay &amp; chặn tự bật khi té ngã):</span>
+  <button type="button" class="lock-chip g-lock" data-lock="audio" aria-pressed="false"></button>
+  <button type="button" class="lock-chip g-lock" data-lock="light" aria-pressed="false"></button>
+  <button type="button" class="lock-chip g-lock" data-lock="strobe" aria-pressed="false"></button>
+  <button type="button" class="lock-chip g-lock" data-lock="siren" aria-pressed="true"></button>
+  <span class="lock-div"></span>
+  <div class="seg-wrap" style="padding:2px 3px 2px 8px;font-size:12px" title="Khi AI phát hiện té ngã, chỉ tự kích hoạt các chức năng KHÔNG bị khóa cứng">
+    <span>Tự bật khi ngã:</span>
+    <div class="seg-group">
+      <button type="button" id="btn-auto-fall-off" class="seg-btn seg-off" aria-pressed="true">Tắt</button>
+      <button type="button" id="btn-auto-fall-on" class="seg-btn seg-silent" aria-pressed="false">Bật</button>
+    </div>
+  </div>
+</div>
+<div class="sub-strip" id="sub-strip"></div>
+<section class="grid" id="grid"></section>
+
+<section class="care-section" id="care-section">
+  <div class="care-head">
+    <div>
+      <h2>Hồ sơ thói quen 24h · Thay đổi hành vi · Đề xuất chăm sóc</h2>
+      <small>Phân tích riêng cho từng người được theo dõi (kết hợp trạng thái GPS từ Module 02)</small>
+    </div>
+    <div class="care-controls">
+      <select id="care-subject-select" class="inp"></select>
+      <input type="date" id="care-day-input">
+      <button type="button" class="sm ok" id="btn-seed-demo">Tạo Demo 10 ngày</button>
+      <button type="button" class="sm warn" id="btn-clear-demo" hidden>Xóa Demo</button>
+    </div>
+  </div>
+  <div class="gps-bar" id="gps-bar" hidden>
+    <small>Ngữ cảnh GPS (Module 02 → AI Camera):</small>
+    <button type="button" class="gps-btn" data-presence="at_home" aria-pressed="false">Ở nhà</button>
+    <button type="button" class="gps-btn" data-presence="just_arrived" aria-pressed="false">Vừa về nhà</button>
+    <button type="button" class="gps-btn" data-presence="away" aria-pressed="false">Đang đi vắng</button>
+    <button type="button" class="gps-btn" data-presence="unknown" aria-pressed="false">Không rõ</button>
+    <small id="gps-status-note"></small>
+  </div>
+  <div id="care-empty"><small>Chưa có hồ sơ người cần theo dõi. Hãy bấm <b>Quét mặt · Người theo dõi</b> ở trên hoặc bấm <b>Tạo Demo 10 ngày</b> để xem đầy đủ hồ sơ thói quen 24h, cảnh báo thay đổi hành vi và đề xuất chăm sóc.</small></div>
+  <div id="care-content" hidden>
+    <div class="kpi-grid" id="care-kpis"></div>
+    <div class="chart-card" style="margin-top:14px">
+      <div class="chart-top">
+        <b style="font-size:14px">Lịch trình vận động 24 giờ (00h – 23h)</b>
+        <div class="legend">
+          <span><i class="lg-dot" style="background:#fbbf24"></i>Hôm nay</span>
+          <span><i class="lg-dot" style="background:rgba(142,228,203,.38);border:1px dashed #8ee4cb"></i>Thói quen nền</span>
+          <span><i class="lg-dot" style="background:#fb7185"></i>Đêm (00h–04h)</span>
+        </div>
+      </div>
+      <div class="h24-bars" id="care-h24"></div>
+    </div>
+    <div class="insight-grid" style="margin-top:14px">
+      <div class="ins-col">
+        <h3><span>Thay đổi hành vi (Bài toán #5)</span><small id="drift-badge"></small></h3>
+        <div id="care-drifts" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+      <div class="ins-col">
+        <h3><span>Đề xuất chăm sóc (Bài toán #6)</span><small id="sug-badge"></small></h3>
+        <div id="care-suggestions" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div class="disclaimer" id="care-disclaimer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<h2>Sự kiện cảnh báo (Té ngã &amp; Bất động kéo dài)</h2><ul id="events"></ul></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><div class="modal-head"><span id="modal-title"></span><button type="button" id="modal-close">Đóng</button></div><img id="modal-img" alt="Ảnh sự kiện nghi té ngã"></div></div>
+
+<div class="modal" id="subject-modal" role="dialog" aria-modal="true">
+  <div class="modal-box sm-box">
+    <div class="modal-head">
+      <strong style="font-size:17px">Quét mặt &amp; Quản lý người theo dõi</strong>
+      <button type="button" id="subject-modal-close">Đóng</button>
+    </div>
+    <div class="sub-body">
+      <div class="sub-panel">
+        <h3>
+          <span id="form-heading">Tạo hồ sơ &amp; Quét mặt</span>
+          <button type="button" class="sm" id="btn-new-subject" hidden>+ Tạo người mới</button>
+        </h3>
+        <div class="row">
+          <div class="field" style="flex:1;min-width:160px">
+            <label for="sub-name">Tên hiển thị trên camera</label>
+            <input type="text" id="sub-name" maxlength="80" placeholder="Ví dụ: Ông Hùng, Bà Lan, Minh...">
+          </div>
+          <div class="field">
+            <label for="sub-role">Vai trò</label>
+            <select id="sub-role" class="inp">
+              <option value="monitored">Người cần theo dõi</option>
+              <option value="caregiver">Người thân / Khách (loại trừ)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row" style="justify-content:space-between">
+          <div class="field">
+            <label>Màu khung nổi bật</label>
+            <div class="swatches" id="color-swatches"></div>
+          </div>
+          <button type="button" class="ok" id="btn-save-subject">Lưu hồ sơ</button>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="scan-tab" data-tab="webcam" aria-pressed="true">Quét Webcam</button>
+          <button type="button" class="scan-tab" data-tab="upload" aria-pressed="false">Tải ảnh mặt</button>
+          <button type="button" class="scan-tab" data-tab="camera" aria-pressed="false">Chọn từ Camera</button>
+        </div>
+
+        <div class="tab-pane active" id="tab-webcam">
+          <div class="cam-box" id="webcam-box">
+            <video id="webcam-video" autoplay playsinline muted hidden></video>
+            <div class="oval-guide" id="webcam-guide" hidden></div>
+            <small id="webcam-placeholder" style="padding:16px">Bấm "Bật Webcam" (hoặc bấm thẳng "Chụp &amp; Quét mặt") rồi đưa mặt vào khung oval để quét (nên chụp 2–3 góc: thẳng, hơi nghiêng trái/phải).</small>
+          </div>
+          <div class="row">
+            <button type="button" id="btn-start-webcam">Bật Webcam</button>
+            <button type="button" class="ok" id="btn-snap-webcam">Chụp &amp; Quét mặt</button>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="tab-upload">
+          <small>Chọn 1–5 ảnh chân dung rõ mặt (JPG/PNG). Hệ thống tự cắt khuôn mặt và tạo mẫu nhận diện.</small>
+          <input type="file" id="upload-face-input" accept="image/jpeg,image/png,image/webp" multiple>
+        </div>
+
+        <div class="tab-pane" id="tab-camera">
+          <div class="row">
+            <select id="enroll-cam-select" class="inp"></select>
+            <button type="button" class="sm" id="btn-refresh-tracks">Quét lại khung hình</button>
+          </div>
+          <small>Bấm vào đúng người đang xuất hiện trên camera để lấy mẫu khuôn mặt (nếu thấy rõ mặt) và khóa ngay người này.</small>
+          <div class="track-grid" id="enroll-tracks"></div>
+        </div>
+
+        <div class="scan-msg" id="scan-msg"></div>
+      </div>
+
+      <div class="sub-panel">
+        <h3><span>Danh sách hồ sơ (<span id="sub-count">0</span>)</span></h3>
+        <div class="sub-list" id="sub-list"><small>Chưa có hồ sơ nào. Nhập tên và quét mặt bên trái để hệ thống tô màu nổi bật và gắn tên người cần theo dõi.</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let mode='live';
+let zoomedId=null;
+let monitoredOnlyView=false;
+let cameraList=[];
+let subjectsList=[];
+let selectedSubjectId=null;
+let selectedColor='#fbbf24';
+let webcamStream=null;
+
+const cameraMeta = new Map();
+const videoSockets = new Map();
+const metaSockets = new Map();
+const aiOverlay = new Map();
+const latestBitmaps = new Map(); // id -> {bitmap, dirty}
+const zoneDrafts = new Map();
+const eptzState = new Map(); // id -> {zoom, cx, cy, open, dragging, lastBoost}
+const cameraCaps = new Map(); // id -> capabilities JSON
+const capRetryTimers = new Map();
+const capInFlight = new Set();
+const audioSessions = new Map(); // id -> two-way audio session handle
+const hwStates = new Map(); // id -> {strobe, siren, lightMode, strobeTimer, sirenTimer}
+const cameraLocks = new Map(); // id -> {audio, light, strobe, siren, auto_on_fall}
+const grid = document.getElementById('grid');
+
+const SWATCH_COLORS = ['#fbbf24', '#f472b6', '#22d3ee', '#a78bfa', '#a3e635'];
+const COCO_SKELETON = [
+ [0,1],[0,2],[1,3],[2,4],[5,6],[5,11],[6,12],[11,12],
+ [5,7],[7,9],[6,8],[8,10],[11,13],[13,15],[12,14],[14,16]
+];
+const ACT_LABEL = {standing:'STAND', walking:'WALK', sitting:'SIT', bending:'BEND', lying:'LIE', resting:'REST'};
+const ACT_COLOR = {
+ fall:'#f43f5e', still:'#e879f9', pending:'#f59e0b',
+ walking:'#38bdf8', standing:'#4ade80', sitting:'#2dd4bf',
+ bending:'#facc15', resting:'#818cf8', lying:'#fb923c'
+};
+
+const fallbackLabel = id => id.startsWith('office-') ? 'Camera ' + id.slice(-2) : id;
+const labelOf = cam => cam.display_name || fallbackLabel(cam.camera_id);
+const titleById = id => { const c = cameraMeta.get(id); return c ? labelOf(c) : fallbackLabel(id); };
+
+function hexToRgba(hex, alpha) {
+ if (!hex || !hex.startsWith('#') || hex.length !== 7) return 'rgba(251,191,36,' + alpha + ')';
+ const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+ return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+}
+
+function fmtDur(sec) {
+ sec = Math.round(sec || 0);
+ if (sec < 60) return sec + 's';
+ const m = Math.floor(sec / 60), s = sec % 60;
+ if (m < 60) return s ? m + 'p' + s + 's' : m + 'p';
+ const h = Math.floor(m / 60), rm = m % 60;
+ return rm ? h + 'g' + rm + 'p' : h + 'g';
+}
+
+function drawZones(ctx, w, h, zones, draft) {
+ for (const z of (zones || [])) {
+   if (!z.points || z.points.length < 3) continue;
+   const col = z.kind === 'rest' ? '#eab308' : '#94a3b8';
+   ctx.save();
+   ctx.beginPath();
+   z.points.forEach(([px, py], i) => i ? ctx.lineTo(px * w, py * h) : ctx.moveTo(px * w, py * h));
+   ctx.closePath();
+   ctx.fillStyle = z.kind === 'rest' ? 'rgba(234,179,8,0.14)' : 'rgba(148,163,184,0.14)';
+   ctx.fill();
+   ctx.lineWidth = 2;
+   ctx.setLineDash([6, 4]);
+   ctx.strokeStyle = col;
+   ctx.stroke();
+   ctx.setLineDash([]);
+   const [x0, y0] = z.points[0];
+   ctx.font = '600 13px Inter,Arial,sans-serif';
+   ctx.fillStyle = col;
+   ctx.fillText((z.kind === 'rest' ? 'NGHỈ: ' : 'BỎ QUA: ') + z.name, x0 * w + 4, Math.max(16, y0 * h - 6));
+   ctx.restore();
+ }
+ if (draft && draft.active && draft.points.length) {
+   const col = draft.kind === 'rest' ? '#facc15' : '#cbd5e1';
+   ctx.save();
+   ctx.beginPath();
+   draft.points.forEach(([px, py], i) => i ? ctx.lineTo(px * w, py * h) : ctx.moveTo(px * w, py * h));
+   if (draft.points.length >= 3) ctx.closePath();
+   ctx.fillStyle = 'rgba(187,244,223,0.16)';
+   ctx.fill();
+   ctx.lineWidth = 2;
+   ctx.strokeStyle = col;
+   ctx.stroke();
+   for (const [px, py] of draft.points) {
+     ctx.beginPath(); ctx.arc(px * w, py * h, 5, 0, Math.PI * 2);
+     ctx.fillStyle = '#bbf4df'; ctx.fill();
+   }
+   ctx.restore();
+ }
+}
+
+function drawOverlay(ctx, w, h, id) {
+ const draft = zoneDrafts.get(id);
+ const meta = aiOverlay.get(id);
+ const fresh = meta && (Date.now() - meta._rx) < 3500;
+ const zones = (draft && draft.savedZones) || (fresh && meta.zones) || (cameraMeta.get(id)?.zones) || [];
+ if (mode === 'ai' || (draft && draft.active)) {
+   drawZones(ctx, w, h, zones, draft);
+ }
+ if (mode !== 'ai' || !fresh || !meta.tracks) return;
+ const sx = w / (meta.w || w);
+ const sy = h / (meta.h || h);
+ const hasMonitored = Boolean(meta.has_monitored);
+ ctx.save();
+ ctx.lineCap = 'round';
+ ctx.lineJoin = 'round';
+ // Draw unidentified/other tracks first so monitored subjects always render cleanly on top.
+ const ordered = [...meta.tracks].sort((a, b) => (a.subject_role === 'monitored' ? 1 : 0) - (b.subject_role === 'monitored' ? 1 : 0));
+ for (const tr of ordered) {
+   const state = tr.state || 'ok';
+   const act = tr.activity || '';
+   const isMon = tr.subject_role === 'monitored';
+   const isCare = tr.subject_role === 'caregiver';
+   const isAlert = state === 'fall' || state === 'still' || state === 'pending';
+
+   if (monitoredOnlyView && hasMonitored && !isMon && !isAlert) continue;
+
+   const dimOther = hasMonitored && !isMon && !isCare && !isAlert;
+   const color = state === 'fall' ? ACT_COLOR.fall
+     : state === 'still' ? ACT_COLOR.still
+     : state === 'pending' ? ACT_COLOR.pending
+     : isMon ? (tr.subject_color || '#fbbf24')
+     : isCare ? '#60a5fa'
+     : dimOther ? 'rgba(148,163,184,0.52)'
+     : (ACT_COLOR[act] || '#4ade80');
+
+   const joints = tr.joints || [];
+   if (joints.length >= 17) {
+     ctx.strokeStyle = color;
+     ctx.lineWidth = isMon ? 2.5 : (dimOther ? 1.4 : 2);
+     for (const [i, j] of COCO_SKELETON) {
+       const a = joints[i], b = joints[j];
+       if (a && b && a[2] >= 0.30 && b[2] >= 0.30) {
+         ctx.beginPath(); ctx.moveTo(a[0] * sx, a[1] * sy); ctx.lineTo(b[0] * sx, b[1] * sy); ctx.stroke();
+       }
+     }
+     ctx.fillStyle = color;
+     const r = isMon ? 3.8 : (dimOther ? 2.3 : 3.2);
+     for (const pt of joints) {
+       if (pt && pt[2] >= 0.30) {
+         ctx.beginPath(); ctx.arc(pt[0] * sx, pt[1] * sy, r, 0, Math.PI * 2); ctx.fill();
+       }
+     }
+   }
+   if (tr.box) {
+     const x1 = tr.box[0] * sx, y1 = tr.box[1] * sy, bw = (tr.box[2] - tr.box[0]) * sx, bh = (tr.box[3] - tr.box[1]) * sy;
+     if (isMon && !isAlert) {
+       ctx.fillStyle = hexToRgba(color, 0.11);
+       ctx.fillRect(x1, y1, bw, bh);
+     }
+     ctx.strokeStyle = color;
+     ctx.lineWidth = isAlert ? 3.5 : (isMon ? 3.4 : (dimOther ? 1.4 : 2));
+     if (isCare && !isAlert) ctx.setLineDash([6, 4]);
+     ctx.strokeRect(x1, y1, bw, bh);
+     ctx.setLineDash([]);
+
+     const who = isMon ? ('★ ' + tr.subject_name + (tr.id_source === 'gps' ? ' [GPS]' : ''))
+       : isCare ? tr.subject_name
+       : ('#' + tr.id);
+     const actText = state === 'fall' ? 'FALL'
+       : state === 'still' ? ('STILL ' + (tr.still_s || 0) + 's')
+       : state === 'pending' ? '...'
+       : (ACT_LABEL[act] || '');
+     const tag = actText ? (who + ' · ' + actText) : who;
+     ctx.font = (isMon || isAlert) ? '700 15px Inter,Arial,sans-serif' : '600 13px Inter,Arial,sans-serif';
+     const padX = isMon ? 9 : 6;
+     const pillH = (isMon || isAlert) ? 23 : 19;
+     const tw = ctx.measureText(tag).width + padX * 2;
+     const ty = Math.max(pillH + 2, y1 - 4);
+     if (isMon && !isAlert) {
+       ctx.fillStyle = color;
+       ctx.fillRect(x1, ty - pillH, tw, pillH);
+       ctx.fillStyle = '#0b1214';
+       ctx.fillText(tag, x1 + padX, ty - 6);
+     } else if (isAlert) {
+       ctx.fillStyle = color;
+       ctx.fillRect(x1, ty - pillH, tw, pillH);
+       ctx.fillStyle = '#ffffff';
+       ctx.fillText(tag, x1 + padX, ty - 6);
+     } else {
+       ctx.fillStyle = dimOther ? 'rgba(11,16,18,0.62)' : 'rgba(11,16,18,0.82)';
+       ctx.fillRect(x1, ty - pillH, tw, pillH);
+       ctx.fillStyle = color;
+       ctx.fillText(tag, x1 + padX, ty - 4);
+     }
+   }
+ }
+ ctx.restore();
+}
+
+// VSync-locked render loop paints the latest decoded bitmap + AI overlay cleanly (with 60 FPS ePTZ zoom/pan).
+function getEptz(id) {
+ let st = eptzState.get(id);
+ if (!st) {
+   st = {zoom: 1, cx: 0.5, cy: 0.5, open: false, dragging: false, lastBoost: 0};
+   eptzState.set(id, st);
+ }
+ return st;
+}
+function clampEptz(st) {
+ st.zoom = Math.max(1, Math.min(6, Number(st.zoom) || 1));
+ if (st.zoom <= 1.001) {
+   st.zoom = 1; st.cx = 0.5; st.cy = 0.5;
+   return;
+ }
+ const half = 0.5 / st.zoom;
+ st.cx = Math.max(half, Math.min(1 - half, st.cx));
+ st.cy = Math.max(half, Math.min(1 - half, st.cy));
+}
+function sendEptzBoost(id, zoom, force = false) {
+ const st = getEptz(id);
+ const now = Date.now();
+ if (!force && zoom > 1.15 && (now - st.lastBoost) < 3500) return;
+ st.lastBoost = now;
+ fetch('/cameras/' + encodeURIComponent(id) + '/eptz-boost', {
+   method: 'POST', headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify({zoom}),
+ }).catch(() => {});
+}
+setInterval(() => {
+ for (const [id, st] of eptzState.entries()) {
+   if (st.zoom > 1.15) sendEptzBoost(id, st.zoom, false);
+ }
+}, 4000);
+
+function renderLoop() {
+ for (const [id, slot] of latestBitmaps.entries()) {
+   if (!slot.dirty || !slot.bitmap) continue;
+   const article = document.getElementById('cam-' + id);
+   if (!article) continue;
+   const canvas = article.querySelector('canvas');
+   const ctx = canvas.getContext('2d', {alpha: false});
+   const bm = slot.bitmap;
+   if (canvas.width !== bm.width || canvas.height !== bm.height) {
+     canvas.width = bm.width;
+     canvas.height = bm.height;
+   }
+   const st = getEptz(id);
+   clampEptz(st);
+   ctx.save();
+   if (st.zoom > 1.001) {
+     const vx = (st.cx - 0.5 / st.zoom) * canvas.width;
+     const vy = (st.cy - 0.5 / st.zoom) * canvas.height;
+     ctx.scale(st.zoom, st.zoom);
+     ctx.translate(-vx, -vy);
+   }
+   ctx.drawImage(bm, 0, 0);
+   drawOverlay(ctx, canvas.width, canvas.height, id);
+   ctx.restore();
+   slot.dirty = false;
+ }
+ requestAnimationFrame(renderLoop);
+}
+requestAnimationFrame(renderLoop);
+
+function markDirty(id) {
+ const slot = latestBitmaps.get(id);
+ if (slot) slot.dirty = true;
+}
+
+const ICON_EXPAND = '<svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+const ICON_SHRINK = '<svg viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+const ICON_FS_IN = '<svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
+const ICON_FS_OUT = '<svg viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>';
+const ICON_ZONE = '<svg viewBox="0 0 24 24"><polygon points="5 6 19 4 21 18 4 20"/></svg>';
+const ICON_EPTZ = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>';
+const ICON_SPEAKER = '<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+const ICON_MIC = '<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>';
+const ICON_STROBE = '<svg viewBox="0 0 24 24"><path d="M7 18h10l-1-8a4 4 0 0 0-8 0z"/><line x1="5" y1="21" x2="19" y2="21"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="4.2" y1="6.2" x2="5.6" y2="7.6"/><line x1="19.8" y1="6.2" x2="18.4" y2="7.6"/></svg>';
+const ICON_LIGHT = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="7.1" y2="16.9"/><line x1="16.9" y1="7.1" x2="19.1" y2="4.9"/></svg>';
+const ICON_SIREN = '<svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+const ICON_LOCK = '<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const ICON_UNLOCK = '<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.4-2"/></svg>';
+const ICON_GEAR = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+
+const LOCK_LABELS = {audio: 'Loa/Mic', light: 'Đèn rọi', strobe: 'Chớp Xanh-Đỏ', siren: 'Còi hú'};
+const LOCK_SHORT = {audio: 'Loa/Mic', light: 'Đèn rọi', strobe: 'Chớp', siren: 'Còi'};
+function defaultLocks() { return {audio: false, light: false, strobe: false, siren: true, auto_on_fall: false}; }
+function getCamLocks(id) {
+ let lk = cameraLocks.get(id);
+ if (!lk) { lk = defaultLocks(); cameraLocks.set(id, lk); }
+ return lk;
+}
+
+function syncGlobalLockBar() {
+ const liveCams = cameraList.filter(c => c.device_mode !== 'edge_push');
+ for (const btn of document.querySelectorAll('.g-lock')) {
+   const key = btn.dataset.lock;
+   const allLocked = liveCams.length > 0 && liveCams.every(c => Boolean(getCamLocks(c.camera_id)[key]));
+   const someLocked = liveCams.some(c => Boolean(getCamLocks(c.camera_id)[key]));
+   btn.classList.toggle('locked', allLocked || someLocked);
+   btn.setAttribute('aria-pressed', String(allLocked));
+   const stateText = allLocked ? ': ĐÃ KHÓA' : (someLocked ? ': Khóa 1 phần' : '');
+   btn.innerHTML = (allLocked ? ICON_LOCK : ICON_UNLOCK) + '<span>' + LOCK_LABELS[key] + stateText + '</span>';
+   btn.title = allLocked
+     ? ('Bấm để MỞ KHÓA ' + LOCK_LABELS[key] + ' trên tất cả camera')
+     : ('Bấm để KHÓA CỨNG ' + LOCK_LABELS[key] + ' trên tất cả camera (không bấm được & không tự bật khi té ngã)');
+ }
+ const autoCount = liveCams.filter(c => Boolean(getCamLocks(c.camera_id).auto_on_fall)).length;
+ const anyAuto = autoCount > 0;
+ const allAuto = liveCams.length > 0 && autoCount === liveCams.length;
+ const bAutoOff = document.getElementById('btn-auto-fall-off');
+ const bAutoOn = document.getElementById('btn-auto-fall-on');
+ if (bAutoOff) bAutoOff.setAttribute('aria-pressed', String(!anyAuto));
+ if (bAutoOn) {
+   bAutoOn.setAttribute('aria-pressed', String(allAuto));
+   bAutoOn.textContent = (anyAuto && !allAuto) ? ('Bật (' + autoCount + '/' + liveCams.length + ')') : 'Bật';
+ }
+}
+
+function syncGlobalAlarmUI() {
+ const liveCams = cameraList.filter(c => c.device_mode !== 'edge_push');
+ const anyOn = liveCams.some(c => {
+   const st = hwStates.get(c.camera_id);
+   return Boolean(st && (st.strobe || st.siren));
+ });
+ const anyCanStart = liveCams.some(c => {
+   const caps = cameraCaps.get(c.camera_id);
+   const lk = getCamLocks(c.camera_id);
+   if (!caps) return false;
+   return (caps.supports_strobe_light && !lk.strobe) || (caps.supports_siren && !lk.siren);
+ });
+ const bOff = document.getElementById('btn-stop-all-alarms');
+ const bOn = document.getElementById('btn-start-all-alarms');
+ if (bOff) bOff.setAttribute('aria-pressed', String(!anyOn));
+ if (bOn) {
+   bOn.setAttribute('aria-pressed', String(anyOn));
+   bOn.disabled = !anyCanStart;
+   bOn.title = anyCanStart
+     ? 'Bật báo động trên các camera (chỉ bật chức năng chưa bị khóa cứng)'
+     : 'Tất cả đèn chớp và còi đều đang bị KHÓA CỨNG';
+ }
+ syncGlobalLockBar();
+}
+
+async function applyCameraLocks(id, patch, msgOverride = '') {
+ const res = await fetch('/cameras/' + encodeURIComponent(id) + '/locks', {
+   method: 'PUT', headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify(patch),
+ });
+ if (!res.ok) return null;
+ const data = await res.json();
+ const next = data.hardware_locks || defaultLocks();
+ cameraLocks.set(id, next);
+ const st = getHwState(id);
+ if (next.audio) stopTwoWayAudio(id, true);
+ if (next.strobe) { clearTimeout(st.strobeTimer); st.strobe = false; }
+ if (next.siren) { clearTimeout(st.sirenTimer); st.siren = false; }
+ const art = document.getElementById('cam-' + id);
+ if (art) {
+   syncHwButtons(art, id);
+   if (msgOverride) setHwMsg(art, msgOverride, 'ok');
+ }
+ syncGlobalAlarmUI();
+ return next;
+}
+
+async function applyAllLocks(patch, labelText) {
+ const res = await fetch('/locks/all', {
+   method: 'PUT', headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify(patch),
+ });
+ if (!res.ok) return;
+ const data = await res.json();
+ const updated = data.updated || {};
+ for (const [cid, next] of Object.entries(updated)) {
+   cameraLocks.set(cid, next);
+   const st = getHwState(cid);
+   if (next.audio) stopTwoWayAudio(cid, true);
+   if (next.strobe) { clearTimeout(st.strobeTimer); st.strobe = false; }
+   if (next.siren) { clearTimeout(st.sirenTimer); st.siren = false; }
+   const art = document.getElementById('cam-' + cid);
+   if (art) {
+     syncHwButtons(art, cid);
+     if (labelText) setHwMsg(art, labelText, 'ok');
+   }
+ }
+ syncGlobalAlarmUI();
+}
+
+for (const btn of document.querySelectorAll('.g-lock')) {
+ btn.onclick = () => {
+   const key = btn.dataset.lock;
+   const liveCams = cameraList.filter(c => c.device_mode !== 'edge_push');
+   const allLocked = liveCams.length > 0 && liveCams.every(c => Boolean(getCamLocks(c.camera_id)[key]));
+   const nextLocked = !allLocked;
+   applyAllLocks(
+     {[key]: nextLocked},
+     nextLocked
+       ? ('Đã KHÓA CỨNG ' + LOCK_LABELS[key] + ' (chặn bấm tay & không tự bật khi té ngã).')
+       : ('Đã mở khóa ' + LOCK_LABELS[key] + '.')
+   );
+ };
+}
+document.getElementById('btn-auto-fall-off').onclick = () =>
+ applyAllLocks({auto_on_fall: false}, 'Tự bật khi té ngã: TẮT (chỉ gửi cảnh báo lên hệ thống).');
+document.getElementById('btn-auto-fall-on').onclick = () =>
+ applyAllLocks({auto_on_fall: true}, 'Tự bật khi té ngã: BẬT (chỉ kích hoạt chức năng KHÔNG bị khóa cứng).');
+
+async function setAllAlarms(action) {
+ const bOff = document.getElementById('btn-stop-all-alarms');
+ const bOn = document.getElementById('btn-start-all-alarms');
+ if (bOff) bOff.disabled = true;
+ if (bOn) bOn.disabled = true;
+ try {
+   await Promise.all(cameraList.map(async (cam) => {
+     const cid = cam.camera_id;
+     const caps = cameraCaps.get(cid);
+     const lk = getCamLocks(cid);
+     const art = document.getElementById('cam-' + cid);
+     if (!art || !caps || !(caps.supports_strobe_light || caps.supports_siren)) return;
+     const st = getHwState(cid);
+     const duration_s = Number(art.querySelector('.hw-strobe-dur')?.value || 15);
+     const audio_id = Number(art.querySelector('.hw-siren-tone')?.value || 1);
+     const volume = Number(art.querySelector('.hw-siren-vol')?.value || 25);
+     const repeat = Number(art.querySelector('.hw-siren-rep')?.value || 3);
+     if (action === 'start' && lk.strobe && lk.siren) {
+       setHwMsg(art, 'Bỏ qua: cả Chớp Xanh-Đỏ và Còi hú đều đang KHÓA CỨNG.', 'err');
+       return;
+     }
+     const res = await fetch('/cameras/' + encodeURIComponent(cid) + '/deterrence/panic', {
+       method: 'POST', headers: {'Content-Type': 'application/json'},
+       body: JSON.stringify({action, duration_s, audio_id, volume, repeat}),
+     }).catch(() => null);
+     clearTimeout(st.strobeTimer);
+     clearTimeout(st.sirenTimer);
+     if (action === 'start' && res && res.ok) {
+       const out = await res.json().catch(() => ({}));
+       st.strobe = Boolean(out.strobe);
+       st.siren = Boolean(out.siren);
+       if (st.strobe) st.strobeTimer = setTimeout(() => { st.strobe = false; syncHwButtons(art, cid); }, (duration_s + 1) * 1000);
+       if (st.siren) st.sirenTimer = setTimeout(() => { st.siren = false; syncHwButtons(art, cid); }, Math.max(8, repeat * 5) * 1000);
+       const parts = [];
+       if (st.strobe) parts.push('Đèn Xanh-Đỏ');
+       if (st.siren) parts.push('Còi ' + volume + '%');
+       const skipNote = (out.skipped && out.skipped.length) ? ' (đã bỏ qua chức năng bị khóa)' : '';
+       setHwMsg(art, 'Đang bật: ' + (parts.join(' + ') || 'Báo động') + skipNote + '.', 'ok');
+     } else if (action === 'stop') {
+       st.strobe = false;
+       st.siren = false;
+       setHwMsg(art, res && res.ok ? 'Đã tắt toàn bộ đèn chớp và còi.' : 'Đã gửi lệnh tắt báo động.', 'ok');
+     } else if (res) {
+       const d = await res.json().catch(() => ({}));
+       setHwMsg(art, d.detail || 'Không thể bật báo động.', 'err');
+     }
+     syncHwButtons(art, cid);
+   }));
+ } finally {
+   if (bOff) bOff.disabled = false;
+   if (bOn) bOn.disabled = false;
+   syncGlobalAlarmUI();
+ }
+}
+
+document.getElementById('btn-stop-all-alarms').onclick = () => setAllAlarms('stop');
+document.getElementById('btn-start-all-alarms').onclick = () => setAllAlarms('start');
+syncGlobalAlarmUI();
+
+// --- Pure JS ITU-T G.711 u-law Codec (8 kHz Mono) for Full-Duplex Two-Way Audio ---
+const ULAW_DEC = new Float32Array(256);
+for (let u = 0; u < 256; u++) {
+ const inv = (~u) & 0xFF;
+ const sign = inv & 0x80;
+ const exp = (inv >> 4) & 0x07;
+ const mant = inv & 0x0F;
+ let s = (((mant << 3) + 0x84) << exp) - 0x84;
+ if (sign) s = -s;
+ ULAW_DEC[u] = s / 32768.0;
+}
+function floatToUlawByte(f) {
+ let s = Math.max(-32635, Math.min(32635, Math.round(f * 32768)));
+ let sign = 0;
+ if (s < 0) { sign = 0x80; s = -s; }
+ s += 0x84;
+ let exp = 7;
+ for (let mask = 0x4000; exp > 0 && !(s & mask); exp--, mask >>= 1) {}
+ const mant = (s >> (exp + 3)) & 0x0F;
+ return (~(sign | (exp << 4) | mant)) & 0xFF;
+}
+function resampleAndEncodeUlaw(floatChunk, srcRate) {
+ const ratio = srcRate / 8000;
+ const outLen = Math.max(1, Math.floor(floatChunk.length / ratio));
+ const out = new Uint8Array(outLen);
+ for (let i = 0; i < outLen; i++) {
+   const pos = i * ratio;
+   const idx = Math.floor(pos);
+   const frac = pos - idx;
+   const a = floatChunk[idx] || 0;
+   const b = floatChunk[Math.min(idx + 1, floatChunk.length - 1)] || a;
+   out[i] = floatToUlawByte(a + (b - a) * frac);
+ }
+ return out;
+}
+
+function syncFsIcons() {
+ for (const cam of cameraList) {
+   const art = document.getElementById('cam-' + cam.camera_id);
+   const btn = art && art.querySelector('.btn-fs');
+   if (!btn) continue;
+   const isFs = document.fullscreenElement === art;
+   btn.innerHTML = isFs ? ICON_FS_OUT : ICON_FS_IN;
+   btn.title = isFs ? 'Thu nhỏ toàn màn hình' : 'Toàn màn hình';
+   btn.setAttribute('aria-label', btn.title);
+   btn.setAttribute('aria-pressed', String(isFs));
+ }
+}
+document.addEventListener('fullscreenchange', syncFsIcons);
+
+function setZoom(id) {
+ zoomedId = (zoomedId === id) ? null : id;
+ grid.classList.toggle('focused', Boolean(zoomedId));
+ for (const cam of cameraList) {
+   const cid = cam.camera_id;
+   const art = document.getElementById('cam-' + cid);
+   if (!art) continue;
+   const isZ = zoomedId === cid;
+   art.classList.toggle('zoomed', isZ);
+   const btn = art.querySelector('.btn-zoom');
+   if (btn) {
+     btn.innerHTML = isZ ? ICON_SHRINK : ICON_EXPAND;
+     btn.title = isZ ? 'Thu nhỏ' : 'Phóng to';
+     btn.setAttribute('aria-label', btn.title);
+     btn.setAttribute('aria-pressed', String(isZ));
+   }
+   if (cam.device_mode === 'edge_push') continue;
+   const shouldStream = !zoomedId || isZ;
+   const existing = videoSockets.get(cid);
+   if (shouldStream && !existing) {
+     connectVideo(cid);
+   } else if (!shouldStream && existing) {
+     videoSockets.delete(cid);
+     existing.close();
+   }
+ }
+}
+
+function connectMeta(id) {
+ const scheme = location.protocol === 'https:' ? 'wss:' : 'ws:';
+ const sock = new WebSocket(scheme + '//' + location.host + '/meta/' + encodeURIComponent(id));
+ metaSockets.set(id, sock);
+ const current = () => metaSockets.get(id) === sock;
+ sock.onopen = () => sock.send('next');
+ sock.onmessage = ({data}) => {
+   if (!current()) return;
+   if (data !== 'waiting') {
+     try {
+       const parsed = JSON.parse(data);
+       parsed._rx = Date.now();
+       aiOverlay.set(id, parsed);
+       syncAiAlarmStatus(id, parsed.alarm);
+       markDirty(id);
+     } catch {}
+   }
+   if (current() && sock.readyState === WebSocket.OPEN) sock.send('next');
+ };
+ sock.onclose = () => {
+   if (!current()) return;
+   setTimeout(() => { if (current()) connectMeta(id); }, 1000);
+ };
+}
+
+function connectVideo(id) {
+ const article = document.getElementById('cam-' + id);
+ if (!article) return;
+ const canvas = article.querySelector('canvas');
+ const label = article.querySelector('.state');
+ const message = article.querySelector('.screen .msg');
+ const scheme = location.protocol === 'https:' ? 'wss:' : 'ws:';
+ const socket = new WebSocket(scheme + '//' + location.host + '/stream/' + encodeURIComponent(id) + '/live');
+ videoSockets.set(id, socket);
+ const current = () => videoSockets.get(id) === socket;
+ let frames = 0, since = performance.now(), decoding = false, lastFrameAt = 0;
+ function waiting(forceBlank = false) {
+   if (!forceBlank && lastFrameAt && (performance.now() - lastFrameAt) < 7000) {
+     label.textContent = 'Đang nối lại…';
+     return;
+   }
+   canvas.hidden = true;
+   message.hidden = false;
+   message.textContent = 'Đang chờ hình ảnh';
+   label.textContent = 'Đang kết nối';
+ }
+ waiting(true);
+ socket.onopen = () => socket.send('next');
+ socket.onmessage = async ({data}) => {
+   if (!current()) return;
+   if (socket.readyState === WebSocket.OPEN) socket.send('next');
+   try {
+     if (typeof data === 'string') {
+       waiting(false);
+       return;
+     }
+     if (decoding) return;
+     decoding = true;
+     try {
+       const bitmap = await createImageBitmap(data);
+       if (!current()) { bitmap.close(); return; }
+       const prev = latestBitmaps.get(id);
+       if (prev && prev.bitmap) prev.bitmap.close();
+       latestBitmaps.set(id, {bitmap, dirty: true});
+     } finally {
+       decoding = false;
+     }
+     lastFrameAt = performance.now();
+     canvas.hidden = false;
+     message.hidden = true;
+     frames++;
+     canvas.dataset.frames = String(Number(canvas.dataset.frames || 0) + 1);
+     const now = performance.now();
+     if (frames === 1 && label.textContent === 'Đang kết nối') {
+       label.textContent = mode === 'ai' ? 'Nhận diện AI' : 'Trực tiếp';
+       if (!cameraCaps.get(id)?.reachable) loadCameraCapabilities(article, id, true);
+     }
+     if (now - since >= 1500) {
+       const vfps = (frames * 1000 / (now - since)).toFixed(1);
+       if (mode === 'ai') {
+         const m = aiOverlay.get(id);
+         const aiPart = m && (Date.now() - m._rx) < 4000
+           ? (m.idle ? 'AI tiết kiệm (phòng trống)' : ('AI ' + (m.ai_fps || 0).toFixed(1) + ' FPS'))
+           : 'AI đang đồng bộ';
+         label.textContent = 'Video ' + vfps + ' FPS · ' + aiPart;
+       } else {
+         label.textContent = 'Trực tiếp · ' + vfps + ' FPS';
+       }
+       since = now;
+       frames = 0;
+     }
+   } catch { socket.close(); }
+ };
+ socket.onclose = () => {
+   if (!current()) return;
+   waiting();
+   setTimeout(() => { if (current()) connectVideo(id); }, 700);
+ };
+}
+
+function setupZoneEditor(article, cam) {
+ const id = cam.camera_id;
+ const screen = article.querySelector('.screen');
+ const canvas = article.querySelector('canvas');
+ const tools = article.querySelector('.zone-tools');
+ const btnToggle = article.querySelector('.btn-zone');
+ const selKind = article.querySelector('.zone-kind');
+ const btnSave = article.querySelector('.zone-save');
+ const btnUndo = article.querySelector('.zone-undo');
+ const btnClear = article.querySelector('.zone-clear');
+ const status = article.querySelector('.zone-status');
+ const draft = {active: false, kind: 'rest', points: [], savedZones: cam.zones || []};
+ zoneDrafts.set(id, draft);
+
+ function updateStatus() {
+   status.textContent = draft.points.length
+     ? ('Đã chấm ' + draft.points.length + ' điểm (cần ≥ 3)')
+     : 'Bấm lên hình để chấm các góc vùng';
+   markDirty(id);
+ }
+ btnToggle.onclick = () => {
+   draft.active = !draft.active;
+   draft.points = [];
+   tools.classList.toggle('open', draft.active);
+   screen.classList.toggle('editing', draft.active);
+   btnToggle.setAttribute('aria-pressed', String(draft.active));
+   updateStatus();
+ };
+ selKind.onchange = () => { draft.kind = selKind.value; markDirty(id); };
+ btnUndo.onclick = () => { draft.points.pop(); updateStatus(); };
+ canvas.addEventListener('click', (e) => {
+   if (!draft.active || !canvas.width || !canvas.height) return;
+   const rect = canvas.getBoundingClientRect();
+   const rx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+   const ry = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+   const ez = getEptz(id);
+   const nx = ez.zoom > 1.001 ? Math.max(0, Math.min(1, (ez.cx - 0.5 / ez.zoom) + rx / ez.zoom)) : rx;
+   const ny = ez.zoom > 1.001 ? Math.max(0, Math.min(1, (ez.cy - 0.5 / ez.zoom) + ry / ez.zoom)) : ry;
+   draft.points.push([Number(nx.toFixed(4)), Number(ny.toFixed(4))]);
+   updateStatus();
+ });
+ canvas.addEventListener('dblclick', () => {
+   if (draft.active) return;
+   const ez = getEptz(id);
+   if (ez.zoom > 1.05) {
+     ez.zoom = 1; ez.cx = 0.5; ez.cy = 0.5;
+     sendEptzBoost(id, 1, true);
+     syncEptzUI(article, id);
+     markDirty(id);
+   } else {
+     setZoom(id);
+   }
+ });
+ btnSave.onclick = async () => {
+   if (draft.points.length < 3) { status.textContent = 'Cần chấm ít nhất 3 điểm!'; return; }
+   const label = (draft.kind === 'rest' ? 'nghi-' : 'boqua-') + (draft.savedZones.length + 1);
+   const nextZones = [...draft.savedZones, {name: label, kind: draft.kind, points: draft.points}];
+   const res = await fetch('/zones/' + encodeURIComponent(id), {
+     method: 'PUT', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({zones: nextZones}),
+   });
+   if (res.ok) {
+     draft.savedZones = nextZones;
+     draft.points = [];
+     status.textContent = 'Đã lưu ' + nextZones.length + ' vùng (worker tự nạp lại)';
+     markDirty(id);
+   } else {
+     status.textContent = 'Lỗi lưu vùng';
+   }
+ };
+ btnClear.onclick = async () => {
+   const res = await fetch('/zones/' + encodeURIComponent(id), {
+     method: 'PUT', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({zones: []}),
+   });
+   if (res.ok) {
+     draft.savedZones = [];
+     draft.points = [];
+     status.textContent = 'Đã xóa toàn bộ vùng';
+     markDirty(id);
+   }
+ };
+}
+
+// --- Digital Pan/Zoom (ePTZ) Controls ---
+function syncEptzUI(article, id) {
+ const st = getEptz(id);
+ clampEptz(st);
+ const hud = article.querySelector('.eptz-hud');
+ const btn = article.querySelector('.btn-eptz');
+ const screen = article.querySelector('.screen');
+ const lbl = article.querySelector('.eptz-lvl');
+ const showHud = st.open || st.zoom > 1.01;
+ if (hud) hud.classList.toggle('open', showHud);
+ if (btn) btn.setAttribute('aria-pressed', String(showHud));
+ if (screen) {
+   screen.classList.toggle('can-pan', st.zoom > 1.01);
+   screen.classList.toggle('panning', st.dragging);
+ }
+ if (lbl) {
+   lbl.textContent = st.zoom.toFixed(1) + '×' + (st.zoom > 1.15 ? ' 2K' : '');
+ }
+}
+
+function applyEptz(article, id, nextZoom, anchorRx = 0.5, anchorRy = 0.5) {
+ const st = getEptz(id);
+ const prevZoom = st.zoom;
+ const clamped = Math.max(1, Math.min(6, Math.round(nextZoom * 20) / 20));
+ if (clamped > 1.001 && prevZoom !== clamped) {
+   // Keep cursor point pinned under pointer while zooming in/out.
+   const worldX = (st.cx - 0.5 / prevZoom) + anchorRx / prevZoom;
+   const worldY = (st.cy - 0.5 / prevZoom) + anchorRy / prevZoom;
+   st.zoom = clamped;
+   st.cx = worldX - (anchorRx - 0.5) / clamped;
+   st.cy = worldY - (anchorRy - 0.5) / clamped;
+ } else {
+   st.zoom = clamped;
+ }
+ clampEptz(st);
+ if ((prevZoom <= 1.15 && st.zoom > 1.15) || (prevZoom > 1.15 && st.zoom <= 1.15)) {
+   sendEptzBoost(id, st.zoom, true);
+ } else if (st.zoom > 1.15) {
+   sendEptzBoost(id, st.zoom, false);
+ }
+ syncEptzUI(article, id);
+ markDirty(id);
+}
+
+function setupEptz(article, cam) {
+ const id = cam.camera_id;
+ const screen = article.querySelector('.screen');
+ const canvas = article.querySelector('canvas');
+ const btnToggle = article.querySelector('.btn-eptz');
+ const st = getEptz(id);
+
+ btnToggle.onclick = () => {
+   st.open = !st.open;
+   if (st.open && st.zoom <= 1.01) applyEptz(article, id, 2.0);
+   else syncEptzUI(article, id);
+ };
+ article.querySelector('.eptz-in').onclick = () => applyEptz(article, id, st.zoom + 0.5);
+ article.querySelector('.eptz-out').onclick = () => applyEptz(article, id, st.zoom - 0.5);
+ article.querySelector('.eptz-reset').onclick = () => {
+   st.open = false;
+   applyEptz(article, id, 1.0);
+ };
+ const panStep = (dx, dy) => {
+   if (st.zoom <= 1.01) applyEptz(article, id, 2.0);
+   const step = 0.22 / st.zoom;
+   st.cx += dx * step;
+   st.cy += dy * step;
+   clampEptz(st);
+   syncEptzUI(article, id);
+   markDirty(id);
+ };
+ article.querySelector('.pan-up').onclick = () => panStep(0, -1);
+ article.querySelector('.pan-down').onclick = () => panStep(0, 1);
+ article.querySelector('.pan-left').onclick = () => panStep(-1, 0);
+ article.querySelector('.pan-right').onclick = () => panStep(1, 0);
+ article.querySelector('.pan-center').onclick = () => { st.cx = 0.5; st.cy = 0.5; syncEptzUI(article, id); markDirty(id); };
+
+ // Mouse wheel zoom toward pointer (never traps page scroll when already at 1.0x scrolling down).
+ screen.addEventListener('wheel', (e) => {
+   const draft = zoneDrafts.get(id);
+   if (draft && draft.active) return;
+   if (e.deltaY > 0 && st.zoom <= 1.01) return;
+   e.preventDefault();
+   const rect = canvas.getBoundingClientRect();
+   const rx = rect.width ? Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) : 0.5;
+   const ry = rect.height ? Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)) : 0.5;
+   const factor = e.deltaY < 0 ? 1.25 : 0.80;
+   applyEptz(article, id, st.zoom * factor, rx, ry);
+ }, {passive: false});
+
+ // Smooth pointer drag panning when zoomed in.
+ let dragX = 0, dragY = 0;
+ canvas.addEventListener('pointerdown', (e) => {
+   const draft = zoneDrafts.get(id);
+   if ((draft && draft.active) || st.zoom <= 1.01 || e.button !== 0) return;
+   st.dragging = true;
+   dragX = e.clientX;
+   dragY = e.clientY;
+   canvas.setPointerCapture(e.pointerId);
+   syncEptzUI(article, id);
+ });
+ canvas.addEventListener('pointermove', (e) => {
+   if (!st.dragging) return;
+   const rect = canvas.getBoundingClientRect();
+   if (!rect.width || !rect.height) return;
+   const dx = (e.clientX - dragX) / (rect.width * st.zoom);
+   const dy = (e.clientY - dragY) / (rect.height * st.zoom);
+   dragX = e.clientX;
+   dragY = e.clientY;
+   st.cx -= dx;
+   st.cy -= dy;
+   clampEptz(st);
+   markDirty(id);
+ });
+ const endDrag = () => {
+   if (!st.dragging) return;
+   st.dragging = false;
+   syncEptzUI(article, id);
+ };
+ canvas.addEventListener('pointerup', endDrag);
+ canvas.addEventListener('pointercancel', endDrag);
+ syncEptzUI(article, id);
+}
+
+// --- Two-Way Audio (ISAPI Full-Duplex) + Strobe/Siren/Spotlight Hardware Controls ---
+function getHwState(id) {
+ let st = hwStates.get(id);
+ if (!st) {
+   st = {strobe: false, siren: false, lightMode: 'auto', strobeTimer: null, sirenTimer: null, aiAlarmActive: false, aiStopShown: ''};
+   hwStates.set(id, st);
+ }
+ return st;
+}
+function syncAiAlarmStatus(id, alarm) {
+ if (!alarm) return;
+ const art = document.getElementById('cam-' + id);
+ if (!art) return;
+ const st = getHwState(id);
+ if (alarm.active) {
+   st.aiAlarmActive = true;
+   st.aiStopShown = '';
+   st.strobe = Boolean(alarm.strobe);
+   st.siren = Boolean(alarm.siren);
+   syncHwButtons(art, id);
+   const rec = Number(alarm.recovery_s || 0);
+   const tgt = Number(alarm.recovery_target_s || 5);
+   if (rec > 0) {
+     setHwMsg(art, 'AI đang báo động · Đã đứng dậy ' + rec.toFixed(1) + 's / ' + tgt + 's (đủ ' + tgt + 's sẽ tự tắt)', 'ok');
+   } else {
+     setHwMsg(art, 'AI đang tự báo động té ngã (nằm im sẽ duy trì · đứng dậy ' + tgt + 's sẽ tự tắt)', 'err');
+   }
+ } else if (st.aiAlarmActive) {
+   st.aiAlarmActive = false;
+   clearTimeout(st.strobeTimer);
+   clearTimeout(st.sirenTimer);
+   st.strobe = false;
+   st.siren = false;
+   syncHwButtons(art, id);
+   if (alarm.last_stop_reason === 'recovered_standing_5s') {
+     setHwMsg(art, 'Người vừa ngã đã đứng dậy đủ 5 giây — AI đã tự tắt báo động.', 'ok');
+   } else if (alarm.last_stop_reason === 'recovered_walked_away') {
+     setHwMsg(art, 'Người vừa ngã đã đứng dậy rời khỏi vùng nhìn — AI đã tự tắt báo động.', 'ok');
+   } else if (alarm.last_stop_reason === 'max_duration_reached') {
+     setHwMsg(art, 'Đã dừng báo động tự động (đạt giới hạn an toàn 5 phút).', 'ok');
+   }
+ }
+}
+function setHwMsg(article, text, kind = '') {
+ const el = article && article.querySelector('.hw-status');
+ if (!el) return;
+ el.textContent = text || '';
+ el.className = 'hw-status' + (kind ? (' ' + kind) : '');
+}
+function syncHwButtons(article, id) {
+ const st = getHwState(id);
+ const lk = getCamLocks(id);
+ const caps = cameraCaps.get(id);
+ const sess = audioSessions.get(id);
+ const listening = Boolean(sess && sess.listening);
+ const talking = Boolean(sess && sess.talking);
+ const bListen = article.querySelector('.btn-listen');
+ const bTalk = article.querySelector('.btn-talk');
+ const bStrobe = article.querySelector('.btn-strobe');
+ const bSiren = article.querySelector('.btn-siren');
+ const bLight = article.querySelector('.btn-light');
+ const bPanic = article.querySelector('.btn-panic');
+ const vu = article.querySelector('.hw-vu');
+
+ const supAudio = Boolean(caps && caps.supports_two_way_audio);
+ const supLight = Boolean(caps && caps.supports_white_light);
+ const supStrobe = Boolean(caps && caps.supports_strobe_light);
+ const supSiren = Boolean(caps && caps.supports_siren);
+
+ if (bListen) {
+   bListen.disabled = !supAudio || lk.audio;
+   bListen.classList.toggle('active-audio', listening);
+   bListen.classList.toggle('is-locked', lk.audio);
+   bListen.setAttribute('aria-pressed', String(listening));
+   bListen.querySelector('span').textContent = listening ? 'Đang nghe' : 'Nghe';
+   bListen.title = lk.audio ? 'Loa/Mic đang bị KHÓA CỨNG — mở khóa ở dòng dưới để sử dụng' : 'Bật/tắt nghe âm thanh từ micro của camera';
+ }
+ if (bTalk) {
+   bTalk.disabled = !supAudio || lk.audio;
+   bTalk.classList.toggle('active-talk', talking);
+   bTalk.classList.toggle('is-locked', lk.audio);
+   bTalk.setAttribute('aria-pressed', String(talking));
+   bTalk.querySelector('span').textContent = talking ? 'Đang nói' : 'Nói';
+   bTalk.title = lk.audio ? 'Loa/Mic đang bị KHÓA CỨNG — mở khóa ở dòng dưới để sử dụng' : 'Bật/tắt nói qua micro máy tính ra loa của camera';
+ }
+ if (vu) vu.classList.toggle('show', listening || talking);
+ if (bLight) {
+   const isOn = st.lightMode === 'on';
+   bLight.disabled = !supLight || lk.light;
+   bLight.classList.toggle('active-light', isOn);
+   bLight.classList.toggle('is-locked', lk.light);
+   bLight.setAttribute('aria-pressed', String(isOn));
+   bLight.querySelector('span').textContent = isOn ? 'Tắt đèn' : 'Đèn rọi';
+   bLight.title = lk.light ? 'Đèn rọi đang bị KHÓA CỨNG — mở khóa ở dòng dưới để sử dụng' : 'Bật/tắt đèn rọi trắng ColorVu';
+ }
+ if (bStrobe) {
+   bStrobe.disabled = !supStrobe || (lk.strobe && !st.strobe);
+   bStrobe.classList.toggle('active-strobe', st.strobe);
+   bStrobe.classList.toggle('is-locked', lk.strobe && !st.strobe);
+   bStrobe.setAttribute('aria-pressed', String(st.strobe));
+   bStrobe.querySelector('span').textContent = st.strobe ? 'Tắt chớp' : 'Chớp Xanh-Đỏ';
+   bStrobe.title = lk.strobe ? 'Chớp Xanh-Đỏ đang bị KHÓA CỨNG (không bấm được & không tự bật khi té ngã)' : 'Bật/tắt đèn chớp cảnh báo Xanh-Đỏ';
+ }
+ if (bSiren) {
+   bSiren.disabled = !supSiren || (lk.siren && !st.siren);
+   bSiren.classList.toggle('active-siren', st.siren);
+   bSiren.classList.toggle('is-locked', lk.siren && !st.siren);
+   bSiren.setAttribute('aria-pressed', String(st.siren));
+   bSiren.querySelector('span').textContent = st.siren ? 'Tắt còi' : 'Còi hú';
+   bSiren.title = lk.siren ? 'Còi hú đang bị KHÓA CỨNG (không bấm được & không tự kêu khi té ngã)' : 'Bật/tắt còi báo động tích hợp trên camera';
+ }
+ const anyAlarm = st.strobe || st.siren;
+ const canStartPanic = (supStrobe && !lk.strobe) || (supSiren && !lk.siren);
+ if (bPanic) {
+   bPanic.disabled = !anyAlarm && !canStartPanic;
+   bPanic.classList.toggle('active-panic', anyAlarm);
+   bPanic.classList.toggle('is-locked', !anyAlarm && !canStartPanic && (supStrobe || supSiren));
+   bPanic.setAttribute('aria-pressed', String(anyAlarm));
+   bPanic.querySelector('span').textContent = anyAlarm ? 'Tắt báo động' : 'Bật báo động';
+   bPanic.title = anyAlarm
+     ? 'Tắt ngay đèn chớp và còi báo động trên camera này'
+     : (!canStartPanic
+       ? 'Cả Chớp Xanh-Đỏ và Còi hú đều đang bị KHÓA CỨNG'
+       : (lk.siren ? 'Bật báo động (chỉ nháy Chớp Xanh-Đỏ — Còi đang KHÓA CỨNG)'
+         : (lk.strobe ? 'Bật báo động (chỉ hú Còi — Chớp đang KHÓA CỨNG)' : 'Bật báo động (cả Chớp Xanh-Đỏ + Còi hú)')));
+ }
+
+ // Sync advanced drawer controls with hard locks
+ for (const lb of article.querySelectorAll('.hw-light-mode')) {
+   lb.setAttribute('aria-pressed', String(lb.dataset.lmode === st.lightMode));
+   lb.disabled = !supLight || (lk.light && lb.dataset.lmode !== 'off');
+ }
+ const testBtn = article.querySelector('.hw-siren-test');
+ if (testBtn) testBtn.disabled = !supSiren || lk.siren;
+ const spk = article.querySelector('.hw-spk-vol');
+ if (spk) spk.disabled = !supAudio || lk.audio;
+ const mic = article.querySelector('.hw-mic-vol');
+ if (mic) mic.disabled = !supAudio || lk.audio;
+
+ // Sync per-camera hard-lock chips
+ for (const chip of article.querySelectorAll('.cam-lock')) {
+   const key = chip.dataset.lock;
+   const locked = Boolean(lk[key]);
+   chip.classList.toggle('locked', locked);
+   chip.setAttribute('aria-pressed', String(locked));
+   chip.innerHTML = (locked ? ICON_LOCK : ICON_UNLOCK) + '<span>' + LOCK_SHORT[key] + (locked ? ': Khóa' : '') + '</span>';
+   chip.title = locked
+     ? ('Đang KHÓA CỨNG ' + LOCK_LABELS[key] + ' (bấm để mở khóa)')
+     : ('Đang mở ' + LOCK_LABELS[key] + ' (bấm để KHÓA CỨNG — chặn bấm tay & chặn tự bật khi ngã)');
+ }
+ const autoChip = article.querySelector('.cam-auto-fall');
+ if (autoChip) {
+   const on = Boolean(lk.auto_on_fall);
+   autoChip.classList.toggle('auto-on', on);
+   autoChip.setAttribute('aria-pressed', String(on));
+   const allowed = [];
+   if (!lk.strobe) allowed.push('Chớp');
+   if (!lk.siren) allowed.push('Còi');
+   autoChip.textContent = on
+     ? ('Khi ngã: Tự bật' + (allowed.length ? (' (' + allowed.join('+') + ')') : ' (đều khóa)'))
+     : 'Khi ngã: Không tự bật';
+   autoChip.title = on
+     ? (allowed.length
+       ? ('AI phát hiện té ngã sẽ tự bật: ' + allowed.join(' + ') + '. Chức năng đang khóa cứng sẽ KHÔNG bật.')
+       : 'Đang bật tự động nhưng cả Chớp và Còi đều bị khóa cứng nên sẽ không bật gì.')
+     : 'Bấm để cho phép AI tự kích hoạt các chức năng KHÔNG bị khóa cứng khi có người té ngã';
+ }
+ syncGlobalAlarmUI();
+}
+
+function stopTwoWayAudio(id, silent = false) {
+ const sess = audioSessions.get(id);
+ if (!sess) return;
+ audioSessions.delete(id);
+ sess.listening = false;
+ sess.talking = false;
+ try { if (sess.proc) sess.proc.disconnect(); } catch {}
+ try { if (sess.micSrc) sess.micSrc.disconnect(); } catch {}
+ try { if (sess.micStream) sess.micStream.getTracks().forEach(t => t.stop()); } catch {}
+ try { if (sess.ws && sess.ws.readyState <= 1) sess.ws.close(); } catch {}
+ try { if (sess.actx && sess.actx.state !== 'closed') sess.actx.close(); } catch {}
+ const art = document.getElementById('cam-' + id);
+ if (art) {
+   const bar = art.querySelector('.hw-vu i');
+   if (bar) bar.style.width = '0%';
+   syncHwButtons(art, id);
+   if (!silent) setHwMsg(art, 'Đã ngắt kênh âm thanh 2 chiều.');
+ }
+}
+
+async function ensureAudioSession(article, id) {
+ const existing = audioSessions.get(id);
+ if (existing && existing.ready && existing.ws && existing.ws.readyState === WebSocket.OPEN) {
+   return existing;
+ }
+ stopTwoWayAudio(id, true);
+ const AudioCtx = window.AudioContext || window.webkitAudioContext;
+ if (!AudioCtx) {
+   setHwMsg(article, 'Trình duyệt không hỗ trợ Web Audio.', 'err');
+   return null;
+ }
+ const actx = new AudioCtx();
+ if (actx.state === 'suspended') await actx.resume().catch(() => {});
+ const scheme = location.protocol === 'https:' ? 'wss:' : 'ws:';
+ const ws = new WebSocket(scheme + '//' + location.host + '/audio/' + encodeURIComponent(id));
+ ws.binaryType = 'arraybuffer';
+ const sess = {
+   ws, actx, listening: true, talking: false, ready: false,
+   nextPlayAt: 0, micStream: null, micSrc: null, proc: null,
+ };
+ audioSessions.set(id, sess);
+ syncHwButtons(article, id);
+ setHwMsg(article, 'Đang mở kênh âm thanh ISAPI…');
+
+ const readyPromise = new Promise((resolve, reject) => {
+   const timeout = setTimeout(() => reject(new Error('Quá thời gian mở kênh âm thanh.')), 7000);
+   ws.onmessage = (ev) => {
+     if (audioSessions.get(id) !== sess) return;
+     if (typeof ev.data === 'string') {
+       let msg = {};
+       try { msg = JSON.parse(ev.data); } catch { return; }
+       if (msg.type === 'ready') {
+         clearTimeout(timeout);
+         sess.ready = true;
+         setHwMsg(article, 'Đã bật nghe mic camera (8 kHz G.711).', 'ok');
+         syncHwButtons(article, id);
+         resolve(sess);
+       } else if (msg.type === 'error') {
+         clearTimeout(timeout);
+         setHwMsg(article, msg.detail || 'Lỗi âm thanh 2 chiều.', 'err');
+         stopTwoWayAudio(id, true);
+         reject(new Error(msg.detail || 'audio error'));
+       } else if (msg.type === 'talk_state') {
+         sess.talking = Boolean(msg.enabled);
+         syncHwButtons(article, id);
+       }
+       return;
+     }
+     // Incoming binary G.711 u-law bytes from camera microphone -> schedule smoothly on AudioContext
+     const bytes = new Uint8Array(ev.data);
+     if (!bytes.length || !sess.listening || sess.actx.state === 'closed') return;
+     const buf = sess.actx.createBuffer(1, bytes.length, 8000);
+     const ch = buf.getChannelData(0);
+     let sq = 0;
+     for (let i = 0; i < bytes.length; i++) {
+       const v = ULAW_DEC[bytes[i]];
+       ch[i] = v;
+       sq += v * v;
+     }
+     const rms = Math.sqrt(sq / bytes.length);
+     if (!sess.talking) {
+       const bar = article.querySelector('.hw-vu i');
+       if (bar) bar.style.width = Math.min(100, Math.round(rms * 320)) + '%';
+     }
+     const src = sess.actx.createBufferSource();
+     src.buffer = buf;
+     src.connect(sess.actx.destination);
+     const now = sess.actx.currentTime;
+     if (sess.nextPlayAt < now || sess.nextPlayAt > now + 0.30) {
+       sess.nextPlayAt = now + 0.05;
+     }
+     src.start(sess.nextPlayAt);
+     sess.nextPlayAt += buf.duration;
+   };
+   ws.onerror = () => {
+     clearTimeout(timeout);
+     reject(new Error('Lỗi kết nối WebSocket âm thanh.'));
+   };
+   ws.onclose = () => {
+     clearTimeout(timeout);
+     if (audioSessions.get(id) === sess) {
+       stopTwoWayAudio(id, true);
+       setHwMsg(article, 'Đã tắt âm thanh 2 chiều.');
+     }
+   };
+ });
+ try {
+   return await readyPromise;
+ } catch (err) {
+   stopTwoWayAudio(id, true);
+   setHwMsg(article, err.message || 'Không mở được kênh âm thanh.', 'err');
+   return null;
+ }
+}
+
+async function toggleTalk(article, id) {
+ const existing = audioSessions.get(id);
+ if (existing && existing.talking) {
+   existing.talking = false;
+   try { if (existing.proc) existing.proc.disconnect(); } catch {}
+   try { if (existing.micSrc) existing.micSrc.disconnect(); } catch {}
+   try { if (existing.micStream) existing.micStream.getTracks().forEach(t => t.stop()); } catch {}
+   existing.proc = null; existing.micSrc = null; existing.micStream = null;
+   if (existing.ws && existing.ws.readyState === WebSocket.OPEN) {
+     existing.ws.send(JSON.stringify({type: 'talk', enabled: false}));
+   }
+   setHwMsg(article, 'Đã tắt mic nói (vẫn đang nghe camera).', 'ok');
+   syncHwButtons(article, id);
+   return;
+ }
+ if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+   setHwMsg(article, 'Trình duyệt không hỗ trợ micro tại địa chỉ này (hãy dùng localhost hoặc 127.0.0.1).', 'err');
+   return;
+ }
+ const sess = await ensureAudioSession(article, id);
+ if (!sess) return;
+ try {
+   setHwMsg(article, 'Đang xin quyền micro để phát ra loa camera…');
+   const micStream = await navigator.mediaDevices.getUserMedia({
+     audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1},
+     video: false,
+   });
+   if (audioSessions.get(id) !== sess || sess.ws.readyState !== WebSocket.OPEN) {
+     micStream.getTracks().forEach(t => t.stop());
+     return;
+   }
+   sess.micStream = micStream;
+   sess.ws.send(JSON.stringify({type: 'talk', enabled: true}));
+   sess.talking = true;
+   const micSrc = sess.actx.createMediaStreamSource(micStream);
+   const proc = sess.actx.createScriptProcessor(2048, 1, 1);
+   const silentGain = sess.actx.createGain();
+   silentGain.gain.value = 0;
+   proc.onaudioprocess = (ev) => {
+     if (!sess.talking || sess.ws.readyState !== WebSocket.OPEN) return;
+     const input = ev.inputBuffer.getChannelData(0);
+     let sq = 0;
+     for (let i = 0; i < input.length; i++) sq += input[i] * input[i];
+     const rms = Math.sqrt(sq / input.length);
+     const bar = article.querySelector('.hw-vu i');
+     if (bar) bar.style.width = Math.min(100, Math.round(rms * 380)) + '%';
+     const encoded = resampleAndEncodeUlaw(input, sess.actx.sampleRate);
+     sess.ws.send(encoded.buffer);
+   };
+   micSrc.connect(proc);
+   proc.connect(silentGain);
+   silentGain.connect(sess.actx.destination);
+   sess.micSrc = micSrc;
+   sess.proc = proc;
+   syncHwButtons(article, id);
+   setHwMsg(article, 'Đang đàm thoại 2 chiều · Nói vào micro để phát ra loa camera.', 'ok');
+ } catch (err) {
+   const nm = (err && err.name) || '';
+   if (nm === 'NotAllowedError' || nm === 'PermissionDeniedError') {
+     setHwMsg(article, 'Trình duyệt chặn quyền Micro. Bấm ⓘ trên thanh địa chỉ → Cho phép Micro.', 'err');
+   } else {
+     setHwMsg(article, 'Không mở được Micro (' + (nm || 'lỗi') + ').', 'err');
+   }
+ }
+}
+
+async function loadCameraCapabilities(article, id, refresh = false) {
+ if (capInFlight.has(id)) return;
+ capInFlight.add(id);
+ clearTimeout(capRetryTimers.get(id));
+ const capLine = article.querySelector('.hw-cap-info');
+ let okReachable = false;
+ try {
+   const res = await fetch('/cameras/' + encodeURIComponent(id) + '/capabilities' + (refresh ? '?refresh=true' : ''));
+   if (!res.ok) return;
+   const caps = await res.json();
+   cameraCaps.set(id, caps);
+   okReachable = Boolean(caps.reachable);
+   const st = getHwState(id);
+   if (caps.white_light_mode) st.lightMode = caps.white_light_mode;
+
+   const proto = (caps.protocol || 'none').toUpperCase();
+   if (capLine) {
+     capLine.textContent = caps.reachable
+       ? (proto + ' · ' + (caps.model || 'Camera') + (caps.firmware ? (' · ' + caps.firmware) : '') + (caps.onvif_enabled ? ' · ONVIF ON' : ''))
+       : 'Chưa kết nối được ISAPI/ONVIF của camera này (đang tự thử lại…)';
+   }
+
+   // Populate siren tones & defaults from real hardware
+   const toneSel = article.querySelector('.hw-siren-tone');
+   if (toneSel && caps.siren_tones && caps.siren_tones.length) {
+     toneSel.replaceChildren();
+     for (const t of caps.siren_tones) {
+       const o = document.createElement('option');
+       o.value = String(t.id);
+       o.textContent = '#' + t.id + ' · ' + t.label;
+       toneSel.append(o);
+     }
+     toneSel.value = String(caps.siren_audio_id || 1);
+   }
+   const freqSel = article.querySelector('.hw-strobe-freq');
+   if (freqSel && caps.strobe_frequency) freqSel.value = caps.strobe_frequency;
+   const durSel = article.querySelector('.hw-strobe-dur');
+   if (durSel && caps.strobe_duration_s) {
+     if ([...durSel.options].some(o => Number(o.value) === caps.strobe_duration_s)) {
+       durSel.value = String(caps.strobe_duration_s);
+     }
+   }
+   const spk = article.querySelector('.hw-spk-vol');
+   const spkVal = article.querySelector('.hw-spk-val');
+   if (spk) { spk.value = String(caps.speaker_volume ?? 50); if (spkVal) spkVal.textContent = spk.value + '%'; }
+   const mic = article.querySelector('.hw-mic-vol');
+   const micVal = article.querySelector('.hw-mic-val');
+   if (mic) { mic.value = String(caps.mic_volume ?? 100); if (micVal) micVal.textContent = mic.value + '%'; }
+   syncHwButtons(article, id);
+ } catch {} finally {
+   capInFlight.delete(id);
+   if (!okReachable && document.getElementById('cam-' + id) === article) {
+     capRetryTimers.set(id, setTimeout(() => {
+       if (document.getElementById('cam-' + id) === article && !cameraCaps.get(id)?.reachable) {
+         loadCameraCapabilities(article, id, true);
+       }
+     }, 5000));
+   }
+ }
+}
+
+function setupHardwareControls(article, cam) {
+ const id = cam.camera_id;
+ const st = getHwState(id);
+ const drawer = article.querySelector('.hw-drawer');
+ const btnGear = article.querySelector('.btn-hw-gear');
+
+ btnGear.onclick = () => {
+   const open = !drawer.classList.contains('open');
+   drawer.classList.toggle('open', open);
+   btnGear.setAttribute('aria-pressed', String(open));
+ };
+ article.querySelector('.hw-refresh-caps').onclick = () => {
+   setHwMsg(article, 'Đang quét lại khả năng phần cứng…');
+   loadCameraCapabilities(article, id, true).then(() => setHwMsg(article, 'Đã cập nhật thông số camera.', 'ok'));
+ };
+
+ // Listen (Camera Mic -> PC Speaker)
+ article.querySelector('.btn-listen').onclick = async () => {
+   if (audioSessions.has(id)) {
+     stopTwoWayAudio(id);
+   } else {
+     await ensureAudioSession(article, id);
+   }
+ };
+
+ // Two-Way Talk (PC Mic -> Camera Speaker)
+ article.querySelector('.btn-talk').onclick = () => toggleTalk(article, id);
+
+ // Red & Blue Strobe Light
+ async function runStrobe(action) {
+   const duration_s = Number(article.querySelector('.hw-strobe-dur').value || 15);
+   const frequency = article.querySelector('.hw-strobe-freq').value || 'medium';
+   setHwMsg(article, action === 'start' ? 'Đang bật đèn chớp xanh-đỏ…' : 'Đang tắt đèn chớp…');
+   const res = await fetch('/cameras/' + encodeURIComponent(id) + '/deterrence/strobe', {
+     method: 'POST', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({action, duration_s, frequency}),
+   });
+   if (res.ok) {
+     clearTimeout(st.strobeTimer);
+     st.strobe = (action === 'start');
+     if (st.strobe) {
+       st.strobeTimer = setTimeout(() => { st.strobe = false; syncHwButtons(article, id); }, (duration_s + 1) * 1000);
+       setHwMsg(article, 'Đã bật đèn chớp xanh-đỏ (' + duration_s + 's).', 'ok');
+     } else {
+       setHwMsg(article, 'Đã tắt đèn chớp.', 'ok');
+     }
+     syncHwButtons(article, id);
+   } else {
+     const d = await res.json().catch(() => ({}));
+     setHwMsg(article, d.detail || 'Lỗi điều khiển đèn chớp.', 'err');
+   }
+ }
+ article.querySelector('.btn-strobe').onclick = () => runStrobe(st.strobe ? 'stop' : 'start');
+
+ // Siren / Audio Alarm
+ async function runSiren(action) {
+   const audio_id = Number(article.querySelector('.hw-siren-tone').value || 1);
+   const volume = Number(article.querySelector('.hw-siren-vol').value || 25);
+   const repeat = Number(article.querySelector('.hw-siren-rep').value || 3);
+   setHwMsg(article, action === 'stop' ? 'Đang tắt còi…' : 'Đang phát còi cảnh báo…');
+   const res = await fetch('/cameras/' + encodeURIComponent(id) + '/deterrence/siren', {
+     method: 'POST', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({action, audio_id, volume, repeat}),
+   });
+   if (res.ok) {
+     clearTimeout(st.sirenTimer);
+     st.siren = (action === 'start');
+     if (st.siren) {
+       st.sirenTimer = setTimeout(() => { st.siren = false; syncHwButtons(article, id); }, Math.max(8, repeat * 5) * 1000);
+       setHwMsg(article, 'Đang hú còi (âm #' + audio_id + ', ' + volume + '%).', 'ok');
+     } else if (action === 'test') {
+       setHwMsg(article, 'Đã phát thử 1 nhịp âm #' + audio_id + ' (' + volume + '%).', 'ok');
+     } else {
+       setHwMsg(article, 'Đã tắt còi báo động.', 'ok');
+     }
+     syncHwButtons(article, id);
+   } else {
+     const d = await res.json().catch(() => ({}));
+     setHwMsg(article, d.detail || 'Lỗi điều khiển còi.', 'err');
+   }
+ }
+ article.querySelector('.btn-siren').onclick = () => runSiren(st.siren ? 'stop' : 'start');
+ article.querySelector('.hw-siren-test').onclick = () => runSiren('test');
+
+ // White Spotlight
+ async function runLight(nextMode) {
+   setHwMsg(article, 'Đang chuyển chế độ đèn rọi…');
+   const res = await fetch('/cameras/' + encodeURIComponent(id) + '/deterrence/light', {
+     method: 'POST', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({mode: nextMode}),
+   });
+   if (res.ok) {
+     st.lightMode = nextMode;
+     const names = {on: 'Bật đèn trắng', auto: 'Tự động thông minh', ir: 'Hồng ngoại đêm', off: 'Tắt đèn'};
+     setHwMsg(article, 'Đèn rọi: ' + (names[nextMode] || nextMode) + '.', 'ok');
+     syncHwButtons(article, id);
+   } else {
+     const d = await res.json().catch(() => ({}));
+     setHwMsg(article, d.detail || 'Lỗi điều khiển đèn rọi.', 'err');
+   }
+ }
+ article.querySelector('.btn-light').onclick = () => runLight(st.lightMode === 'on' ? 'auto' : 'on');
+ for (const lb of article.querySelectorAll('.hw-light-mode')) {
+   lb.onclick = () => runLight(lb.dataset.lmode);
+ }
+
+ // 1-Click Combined Panic (Strobe + Siren; server strictly honors hard locks)
+ async function runPanic(action) {
+   const duration_s = Number(article.querySelector('.hw-strobe-dur').value || 15);
+   const audio_id = Number(article.querySelector('.hw-siren-tone').value || 1);
+   const volume = Number(article.querySelector('.hw-siren-vol').value || 25);
+   const repeat = Number(article.querySelector('.hw-siren-rep').value || 3);
+   setHwMsg(article, action === 'start' ? 'Đang kích hoạt báo động…' : 'Đang tắt tất cả cảnh báo…');
+   const res = await fetch('/cameras/' + encodeURIComponent(id) + '/deterrence/panic', {
+     method: 'POST', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({action, duration_s, audio_id, volume, repeat}),
+   });
+   if (res.ok) {
+     const out = await res.json().catch(() => ({}));
+     clearTimeout(st.strobeTimer);
+     clearTimeout(st.sirenTimer);
+     if (action === 'start') {
+       st.strobe = Boolean(out.strobe);
+       st.siren = Boolean(out.siren);
+       if (st.strobe) st.strobeTimer = setTimeout(() => { st.strobe = false; syncHwButtons(article, id); }, (duration_s + 1) * 1000);
+       if (st.siren) st.sirenTimer = setTimeout(() => { st.siren = false; syncHwButtons(article, id); }, Math.max(8, repeat * 5) * 1000);
+       const parts = [];
+       if (st.strobe) parts.push('Đèn Xanh-Đỏ');
+       if (st.siren) parts.push('Còi ' + volume + '%');
+       const skipNote = (out.skipped && out.skipped.length) ? ' (đã bỏ qua chức năng đang khóa cứng)' : '';
+       setHwMsg(article, 'Đang bật báo động: ' + (parts.join(' + ') || 'OK') + skipNote + '.', 'ok');
+     } else {
+       st.strobe = false;
+       st.siren = false;
+       setHwMsg(article, 'Đã tắt toàn bộ đèn chớp và còi.', 'ok');
+     }
+     syncHwButtons(article, id);
+   } else {
+     const d = await res.json().catch(() => ({}));
+     setHwMsg(article, d.detail || 'Không thể bật báo động.', 'err');
+   }
+ }
+ article.querySelector('.btn-panic').onclick = () => runPanic((st.strobe || st.siren) ? 'stop' : 'start');
+ article.querySelector('.hw-stop-all').onclick = () => runPanic('stop');
+
+ // Per-camera hard-lock chips
+ for (const chip of article.querySelectorAll('.cam-lock')) {
+   chip.onclick = () => {
+     const key = chip.dataset.lock;
+     const nextLocked = !Boolean(getCamLocks(id)[key]);
+     applyCameraLocks(
+       id,
+       {[key]: nextLocked},
+       nextLocked
+         ? ('Đã KHÓA CỨNG ' + LOCK_LABELS[key] + ' trên camera này.')
+         : ('Đã mở khóa ' + LOCK_LABELS[key] + ' trên camera này.')
+     );
+   };
+ }
+ const autoChip = article.querySelector('.cam-auto-fall');
+ if (autoChip) {
+   autoChip.onclick = () => {
+     const nextAuto = !Boolean(getCamLocks(id).auto_on_fall);
+     applyCameraLocks(
+       id,
+       {auto_on_fall: nextAuto},
+       nextAuto
+         ? 'Khi té ngã: TỰ BẬT các chức năng KHÔNG bị khóa cứng.'
+         : 'Khi té ngã: KHÔNG tự bật đèn/còi trên camera này.'
+     );
+   };
+ }
+
+ // Volume sliders
+ const sVol = article.querySelector('.hw-siren-vol');
+ const sVolLbl = article.querySelector('.hw-siren-vol-val');
+ sVol.oninput = () => { sVolLbl.textContent = sVol.value + '%'; };
+
+ const spk = article.querySelector('.hw-spk-vol');
+ const spkLbl = article.querySelector('.hw-spk-val');
+ spk.oninput = () => { spkLbl.textContent = spk.value + '%'; };
+ spk.onchange = async () => {
+   const r = await fetch('/cameras/' + encodeURIComponent(id) + '/audio/settings', {
+     method: 'PUT', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({speaker_volume: Number(spk.value)}),
+   });
+   setHwMsg(article, r.ok ? ('Âm lượng loa camera: ' + spk.value + '%') : 'Lỗi chỉnh âm lượng loa', r.ok ? 'ok' : 'err');
+ };
+
+ const mic = article.querySelector('.hw-mic-vol');
+ const micLbl = article.querySelector('.hw-mic-val');
+ mic.oninput = () => { micLbl.textContent = mic.value + '%'; };
+ mic.onchange = async () => {
+   const r = await fetch('/cameras/' + encodeURIComponent(id) + '/audio/settings', {
+     method: 'PUT', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({mic_volume: Number(mic.value)}),
+   });
+   setHwMsg(article, r.ok ? ('Âm lượng mic camera: ' + mic.value + '%') : 'Lỗi chỉnh âm lượng mic', r.ok ? 'ok' : 'err');
+ };
+
+ loadCameraCapabilities(article, id, false);
+}
+
+function renderCameras(rows) {
+ const nextKey = rows.map(r => r.camera_id + ':' + r.device_mode).join('|');
+ const prevKey = cameraList.map(r => r.camera_id + ':' + r.device_mode).join('|');
+ cameraList = rows;
+ cameraMeta.clear();
+ for (const c of rows) {
+   cameraMeta.set(c.camera_id, c);
+   if (c.hardware_locks) cameraLocks.set(c.camera_id, {...defaultLocks(), ...c.hardware_locks});
+   const d = zoneDrafts.get(c.camera_id);
+   if (d && !d.active) d.savedZones = c.zones || [];
+ }
+
+ // Populate enroll camera dropdown
+ const selCam = document.getElementById('enroll-cam-select');
+ const prevSel = selCam.value;
+ selCam.replaceChildren();
+ for (const cam of rows.filter(r => r.device_mode !== 'edge_push')) {
+   const opt = document.createElement('option');
+   opt.value = cam.camera_id;
+   opt.textContent = labelOf(cam);
+   selCam.append(opt);
+ }
+ if (prevSel && [...selCam.options].some(o => o.value === prevSel)) selCam.value = prevSel;
+
+ if (nextKey !== prevKey) {
+   for (const cid of [...audioSessions.keys()]) stopTwoWayAudio(cid, true);
+   for (const sock of videoSockets.values()) sock.close();
+   for (const sock of metaSockets.values()) sock.close();
+   videoSockets.clear(); metaSockets.clear();
+   for (const slot of latestBitmaps.values()) if (slot.bitmap) slot.bitmap.close();
+   latestBitmaps.clear();
+   zoomedId = null;
+   grid.classList.remove('focused');
+   grid.replaceChildren();
+   if (!rows.length) {
+     const empty = document.createElement('p');
+     empty.textContent = 'Chưa có camera nào đang bật.';
+     grid.append(empty);
+     return;
+   }
+   for (const cam of rows) {
+     const article = document.createElement('article');
+     article.id = 'cam-' + cam.camera_id;
+     const badge = cam.device_mode === 'edge_push'
+       ? 'Edge AI'
+       : [cam.vendor, cam.protocol].filter(Boolean).join(' · ').toUpperCase() || 'RTSP / Stream';
+     const isEdge = cam.device_mode === 'edge_push';
+     article.innerHTML =
+       '<div class="screen"><span class="msg"></span>' +
+       '<canvas hidden aria-label="Hình camera"></canvas>' +
+       (isEdge ? '' :
+         '<div class="cam-ctrls">' +
+         '<button type="button" class="icon-btn btn-eptz" aria-pressed="false" title="Zoom &amp; lia kỹ thuật số (ePTZ 2K)" aria-label="Zoom và lia kỹ thuật số">' + ICON_EPTZ + '</button>' +
+         '<button type="button" class="icon-btn btn-zone" aria-pressed="false" title="Khoanh vùng nghỉ / bỏ qua" aria-label="Khoanh vùng nghỉ / bỏ qua">' + ICON_ZONE + '</button>' +
+         '<button type="button" class="icon-btn btn-zoom" aria-pressed="false" title="Phóng to khung" aria-label="Phóng to khung">' + ICON_EXPAND + '</button>' +
+         '<button type="button" class="icon-btn btn-fs" aria-pressed="false" title="Toàn màn hình" aria-label="Toàn màn hình">' + ICON_FS_IN + '</button>' +
+         '</div>' +
+         '<div class="eptz-hud">' +
+         '<div class="eptz-pad">' +
+         '<span></span><button type="button" class="pan-up" title="Lia lên">↑</button><span></span>' +
+         '<button type="button" class="pan-left" title="Lia trái">←</button><button type="button" class="pan-center" title="Về giữa">•</button><button type="button" class="pan-right" title="Lia phải">→</button>' +
+         '<span></span><button type="button" class="pan-down" title="Lia xuống">↓</button><span></span>' +
+         '</div>' +
+         '<div class="eptz-bar">' +
+         '<button type="button" class="eptz-out" title="Thu nhỏ">−</button>' +
+         '<span class="eptz-lvl">1.0×</span>' +
+         '<button type="button" class="eptz-in" title="Phóng to kỹ thuật số">+</button>' +
+         '<button type="button" class="eptz-reset" title="Đặt lại 1×">1×</button>' +
+         '</div>' +
+         '</div>') +
+       '</div>' +
+       '<div class="foot"><div class="meta"><b class="cam-title"></b><span class="tag"></span></div>' +
+       '<small class="state"></small></div>' +
+       (isEdge ? '' :
+         '<div class="hw-bar">' +
+         '<div class="hw-grp" title="Đàm thoại 2 chiều">' +
+         '<button type="button" class="hw-btn btn-listen" aria-pressed="false" disabled title="Bật/tắt nghe âm thanh từ micro của camera">' + ICON_SPEAKER + '<span>Nghe</span></button>' +
+         '<button type="button" class="hw-btn btn-talk" aria-pressed="false" disabled title="Bật/tắt nói qua micro máy tính ra loa của camera">' + ICON_MIC + '<span>Nói</span></button>' +
+         '<span class="hw-vu" title="Mức âm thanh"><i></i></span>' +
+         '</div>' +
+         '<div class="hw-grp" title="Đèn chiếu sáng &amp; chớp cảnh báo">' +
+         '<button type="button" class="hw-btn btn-light" aria-pressed="false" disabled title="Bật/tắt đèn rọi trắng ColorVu">' + ICON_LIGHT + '<span>Đèn rọi</span></button>' +
+         '<button type="button" class="hw-btn btn-strobe" aria-pressed="false" disabled title="Bật/tắt đèn chớp cảnh báo Xanh-Đỏ (ISAPI/ONVIF)">' + ICON_STROBE + '<span>Chớp Xanh-Đỏ</span></button>' +
+         '</div>' +
+         '<div class="hw-grp" title="Còi &amp; Báo động tại chỗ">' +
+         '<button type="button" class="hw-btn btn-siren" aria-pressed="false" disabled title="Bật/tắt còi báo động tích hợp trên camera">' + ICON_SIREN + '<span>Còi hú</span></button>' +
+         '<button type="button" class="hw-btn panic btn-panic" aria-pressed="false" disabled title="Bật/tắt báo động trên camera này"><span>Bật báo động</span></button>' +
+         '</div>' +
+         '<button type="button" class="hw-btn btn-hw-gear" aria-pressed="false" style="margin-left:auto" title="Cấu hình chi tiết đèn, còi, loa &amp; mic">' + ICON_GEAR + '</button>' +
+         '<small class="hw-status"></small>' +
+         '</div>' +
+         '<div class="hw-lock-bar">' +
+         '<span class="lk-lbl">Khóa cứng:</span>' +
+         '<button type="button" class="lock-chip cam-lock" data-lock="audio" aria-pressed="false"></button>' +
+         '<button type="button" class="lock-chip cam-lock" data-lock="light" aria-pressed="false"></button>' +
+         '<button type="button" class="lock-chip cam-lock" data-lock="strobe" aria-pressed="false"></button>' +
+         '<button type="button" class="lock-chip cam-lock" data-lock="siren" aria-pressed="true"></button>' +
+         '<span class="lock-div"></span>' +
+         '<button type="button" class="lock-chip cam-auto-fall" aria-pressed="false"></button>' +
+         '</div>' +
+         '<div class="hw-drawer">' +
+         '<div class="hw-row" style="justify-content:space-between"><small class="hw-cap-info">Đang kiểm tra ISAPI/ONVIF…</small>' +
+         '<div class="row"><button type="button" class="sm hw-refresh-caps">Quét lại thiết bị</button><button type="button" class="sm warn hw-stop-all">Tắt tất cả đèn &amp; còi</button></div></div>' +
+         '<div class="hw-row"><label>Đèn Xanh-Đỏ:</label>' +
+         '<select class="hw-strobe-freq"><option value="high">Nháy nhanh</option><option value="medium" selected>Nháy vừa</option><option value="low">Nháy chậm</option><option value="normallyOn">Sáng liên tục</option></select>' +
+         '<select class="hw-strobe-dur"><option value="5">5 giây</option><option value="15" selected>15 giây</option><option value="30">30 giây</option><option value="60">60 giây</option></select>' +
+         '<label style="min-width:auto;margin-left:8px">Đèn rọi:</label>' +
+         '<button type="button" class="sm hw-light-mode" data-lmode="on">Bật trắng</button>' +
+         '<button type="button" class="sm hw-light-mode" data-lmode="auto">Tự động</button>' +
+         '<button type="button" class="sm hw-light-mode" data-lmode="ir">Hồng ngoại</button>' +
+         '<button type="button" class="sm hw-light-mode" data-lmode="off">Tắt</button></div>' +
+         '<div class="hw-row"><label>Còi báo động:</label>' +
+         '<select class="hw-siren-tone" style="max-width:210px"><option value="1">#1 · Siren</option><option value="11">#11 · Audio Warning</option><option value="12">#12 · Beep Sound</option></select>' +
+         '<span>Âm lượng:</span><input type="range" class="hw-siren-vol" min="0" max="100" value="25"><span class="hw-siren-vol-val">25%</span>' +
+         '<select class="hw-siren-rep"><option value="1">1 lần</option><option value="3" selected>3 lần</option><option value="5">5 lần</option><option value="10">10 lần</option></select>' +
+         '<button type="button" class="sm hw-siren-test">Thử 1 nhịp</button></div>' +
+         '<div class="hw-row"><label>Âm thanh 2 chiều:</label>' +
+         '<span>Loa cam:</span><input type="range" class="hw-spk-vol" min="0" max="100" value="50"><span class="hw-spk-val">50%</span>' +
+         '<span style="margin-left:8px">Mic cam:</span><input type="range" class="hw-mic-vol" min="0" max="100" value="100"><span class="hw-mic-val">100%</span></div>' +
+         '</div>') +
+       '<div class="act-bar"><small>Đang tải thống kê hôm nay…</small></div>' +
+       (isEdge ? '' :
+         '<div class="zone-tools">' +
+         '<select class="zone-kind"><option value="rest">Vùng nghỉ (giường/sofa)</option><option value="ignore">Vùng bỏ qua (góc nhiễu)</option></select>' +
+         '<button type="button" class="sm ok zone-save">Lưu vùng</button>' +
+         '<button type="button" class="sm zone-undo">Hoàn tác</button>' +
+         '<button type="button" class="sm warn zone-clear">Xóa hết</button>' +
+         '<small class="zone-status"></small></div>');
+     article.querySelector('.msg').textContent = isEdge ? 'Thiết bị Edge AI · Đẩy sự kiện trực tiếp' : 'Đang kết nối…';
+     article.querySelector('.cam-title').textContent = labelOf(cam);
+     article.querySelector('.tag').textContent = badge;
+     article.querySelector('.state').textContent = isEdge ? 'Edge AI · ' + cam.status : 'Đang kết nối';
+     grid.append(article);
+     if (!isEdge) {
+       article.querySelector('.btn-zoom').onclick = () => setZoom(cam.camera_id);
+       article.querySelector('.btn-fs').onclick = () => {
+         if (document.fullscreenElement === article) document.exitFullscreen();
+         else article.requestFullscreen().catch(() => {});
+       };
+       setupZoneEditor(article, cam);
+       setupEptz(article, cam);
+       setupHardwareControls(article, cam);
+       connectVideo(cam.camera_id);
+       connectMeta(cam.camera_id);
+     }
+   }
+ } else {
+   for (const cam of rows) {
+     const article = document.getElementById('cam-' + cam.camera_id);
+     if (!article) continue;
+     if (cam.device_mode === 'edge_push') {
+       article.querySelector('.state').textContent = 'Edge AI · ' + cam.status;
+     } else {
+       syncHwButtons(article, cam.camera_id);
+       if (cam.status === 'online' && !cameraCaps.get(cam.camera_id)?.reachable) {
+         loadCameraCapabilities(article, cam.camera_id, true);
+       }
+     }
+   }
+ }
+ syncGlobalAlarmUI();
+}
+
+async function syncCameras() {
+ try {
+   const res = await fetch('/cameras');
+   if (res.ok) renderCameras(await res.json());
+ } catch {} finally {
+   setTimeout(syncCameras, 5000);
+ }
+}
+
+async function syncActivitySummaries() {
+ try {
+   const hasMon = subjectsList.some(s => s.active && s.role === 'monitored');
+   const useMon = monitoredOnlyView && hasMon;
+   for (const cam of cameraList) {
+     const q = useMon ? '?monitored_only=true' : '';
+     const res = await fetch('/activity-summary/' + encodeURIComponent(cam.camera_id) + q);
+     if (!res.ok) continue;
+     const data = await res.json();
+     const bar = document.querySelector('#cam-' + cam.camera_id + ' .act-bar');
+     if (!bar) continue;
+     const d = data.durations_s || {};
+     const chips = [
+       ['Đứng', d.standing], ['Đi', d.walking], ['Ngồi', d.sitting],
+       ['Cúi', d.bending], ['Nghỉ', d.resting], ['Nằm sàn', d.lying],
+     ];
+     bar.replaceChildren();
+     if (useMon) {
+       const tag = document.createElement('span');
+       tag.className = 'chip mon';
+       tag.textContent = '★ Người theo dõi';
+       bar.append(tag);
+     }
+     for (const [name, sec] of chips) {
+       if (!sec && (name === 'Cúi' || name === 'Nghỉ' || name === 'Nằm sàn')) continue;
+       const el = document.createElement('span');
+       el.className = 'chip';
+       el.textContent = name + ': ' + fmtDur(sec);
+       bar.append(el);
+     }
+   }
+ } catch {} finally {
+   setTimeout(syncActivitySummaries, 8000);
+ }
+}
+
+function updateMonitoredToggleVisibility() {
+ const hasMon = subjectsList.some(s => s.active && s.role === 'monitored');
+ const btn = document.getElementById('btn-monitored-only');
+ btn.hidden = !(mode === 'ai' && hasMon);
+ if (!hasMon && monitoredOnlyView) {
+   monitoredOnlyView = false;
+   btn.setAttribute('aria-pressed', 'false');
+ }
+}
+
+function select(m) {
+ mode = m;
+ for (const b of document.querySelectorAll('nav button[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
+ document.querySelector('#hint').textContent = m === 'ai'
+   ? 'Video mượt + khung xương AI · Người theo dõi hiện màu nổi bật kèm tên'
+   : 'Hình ảnh trực tiếp từ các camera đang bật';
+ updateMonitoredToggleVisibility();
+ for (const cam of cameraList) markDirty(cam.camera_id);
+}
+for (const b of document.querySelectorAll('nav button[data-mode]')) b.onclick = () => select(b.dataset.mode);
+document.getElementById('btn-monitored-only').onclick = () => {
+ monitoredOnlyView = !monitoredOnlyView;
+ document.getElementById('btn-monitored-only').setAttribute('aria-pressed', String(monitoredOnlyView));
+ for (const cam of cameraList) markDirty(cam.camera_id);
+};
+
+// --- Subject & Face Scanning UI ---
+const subModal = document.getElementById('subject-modal');
+const scanMsgEl = document.getElementById('scan-msg');
+const subNameInput = document.getElementById('sub-name');
+const subRoleSelect = document.getElementById('sub-role');
+const swatchesEl = document.getElementById('color-swatches');
+
+function setScanMsg(text, kind = '') {
+ scanMsgEl.textContent = text || '';
+ scanMsgEl.className = 'scan-msg' + (kind ? (' ' + kind) : '');
+}
+
+function renderSwatches() {
+ swatchesEl.replaceChildren();
+ for (const hex of SWATCH_COLORS) {
+   const b = document.createElement('button');
+   b.type = 'button';
+   b.className = 'swatch' + (selectedColor.toLowerCase() === hex ? ' active' : '');
+   b.style.background = hex;
+   b.title = hex;
+   b.onclick = () => { selectedColor = hex; renderSwatches(); };
+   swatchesEl.append(b);
+ }
+}
+renderSwatches();
+
+function selectSubjectForEdit(sub) {
+ if (!sub) {
+   selectedSubjectId = null;
+   subNameInput.value = '';
+   subRoleSelect.value = 'monitored';
+   selectedColor = '#fbbf24';
+   document.getElementById('form-heading').textContent = 'Tạo hồ sơ & Quét mặt';
+   document.getElementById('btn-new-subject').hidden = true;
+   document.getElementById('btn-save-subject').textContent = 'Lưu hồ sơ';
+ } else {
+   selectedSubjectId = sub.subject_id;
+   subNameInput.value = sub.name;
+   subRoleSelect.value = sub.role;
+   selectedColor = sub.color || '#fbbf24';
+   document.getElementById('form-heading').textContent = 'Đang chọn: ' + sub.name;
+   document.getElementById('btn-new-subject').hidden = false;
+   document.getElementById('btn-save-subject').textContent = 'Cập nhật';
+ }
+ renderSwatches();
+}
+document.getElementById('btn-new-subject').onclick = () => { selectSubjectForEdit(null); setScanMsg(''); };
+
+function makeAvatarEl(sub) {
+ if (sub.has_avatar) {
+   const img = document.createElement('img');
+   img.src = '/subjects/' + sub.subject_id + '/avatar?t=' + Date.now();
+   img.alt = sub.name;
+   return img;
+ }
+ const div = document.createElement('span');
+ div.className = 'sub-av';
+ div.style.background = sub.color || '#fbbf24';
+ div.textContent = (sub.name || '?').trim().charAt(0).toUpperCase();
+ return div;
+}
+
+function renderSubjectsUI() {
+ const monCount = subjectsList.filter(s => s.active && s.role === 'monitored').length;
+ document.getElementById('btn-subjects-label').textContent = monCount
+   ? ('Người theo dõi (' + monCount + ')')
+   : 'Quét mặt · Người theo dõi';
+ updateMonitoredToggleVisibility();
+
+ const strip = document.getElementById('sub-strip');
+ strip.replaceChildren();
+ strip.classList.toggle('show', subjectsList.length > 0);
+ if (subjectsList.length) {
+   const lbl = document.createElement('small');
+   lbl.textContent = 'Hồ sơ nhận diện:';
+   strip.append(lbl);
+   for (const sub of subjectsList) {
+     const pill = document.createElement('button');
+     pill.type = 'button';
+     pill.className = 'sub-pill';
+     pill.append(makeAvatarEl(sub));
+     const dot = document.createElement('span');
+     dot.className = 'sub-dot';
+     dot.style.background = sub.role === 'monitored' ? (sub.color || '#fbbf24') : '#60a5fa';
+     const txt = document.createElement('span');
+     txt.textContent = (sub.role === 'monitored' ? '★ ' : '') + sub.name + ' (' + sub.sample_count + ' mặt)';
+     pill.append(dot, txt);
+     pill.onclick = () => { openSubjectModal(sub); };
+     strip.append(pill);
+   }
+ }
+
+ document.getElementById('sub-count').textContent = String(subjectsList.length);
+ const list = document.getElementById('sub-list');
+ list.replaceChildren();
+ if (!subjectsList.length) {
+   const empty = document.createElement('small');
+   empty.textContent = 'Chưa có hồ sơ nào. Nhập tên và quét mặt bên trái để hệ thống tô màu nổi bật và gắn tên người cần theo dõi.';
+   list.append(empty);
+   return;
+ }
+ for (const sub of subjectsList) {
+   const card = document.createElement('div');
+   card.className = 'sub-card';
+   if (selectedSubjectId === sub.subject_id) card.style.borderColor = '#8ee4cb';
+   const top = document.createElement('div');
+   top.className = 'sub-card-top';
+   const idWrap = document.createElement('div');
+   idWrap.className = 'sub-card-id';
+   idWrap.append(makeAvatarEl(sub));
+   const info = document.createElement('div');
+   const nameRow = document.createElement('div');
+   nameRow.className = 'sub-card-name';
+   const dot = document.createElement('span');
+   dot.className = 'sub-dot';
+   dot.style.background = sub.role === 'monitored' ? (sub.color || '#fbbf24') : '#60a5fa';
+   const nm = document.createElement('span');
+   nm.textContent = sub.name;
+   const roleTag = document.createElement('span');
+   roleTag.className = 'tag';
+   roleTag.textContent = sub.role === 'monitored' ? 'Theo dõi' : 'Người thân';
+   nameRow.append(dot, nm, roleTag);
+   const metaRow = document.createElement('small');
+   metaRow.textContent = sub.sample_count + ' mẫu mặt' + (sub.has_daily_body ? ' · Đã khóa dáng hôm nay' : '');
+   info.append(nameRow, metaRow);
+   idWrap.append(info);
+
+   const acts = document.createElement('div');
+   acts.className = 'row';
+   const btnAdd = document.createElement('button');
+   btnAdd.type = 'button';
+   btnAdd.className = 'sm';
+   btnAdd.textContent = '+ Quét mặt';
+   btnAdd.onclick = () => { selectSubjectForEdit(sub); setScanMsg('Đang thêm mẫu mặt cho ' + sub.name + '.', 'ok'); };
+   const btnDel = document.createElement('button');
+   btnDel.type = 'button';
+   btnDel.className = 'sm warn';
+   btnDel.textContent = 'Xóa';
+   btnDel.onclick = async () => {
+     if (btnDel.disabled) return;
+     btnDel.disabled = true;
+     try {
+       const r = await fetch('/subjects/' + sub.subject_id, {method: 'DELETE'});
+       if (r.ok) {
+         if (selectedSubjectId === sub.subject_id) selectSubjectForEdit(null);
+         await loadSubjects();
+         setScanMsg('Đã xóa hồ sơ ' + sub.name + '.', 'ok');
+       }
+     } finally {
+       btnDel.disabled = false;
+     }
+   };
+   acts.append(btnAdd, btnDel);
+   top.append(idWrap, acts);
+   card.append(top);
+
+   if (sub.samples && sub.samples.length) {
+     const stripEl = document.createElement('div');
+     stripEl.className = 'sample-strip';
+     for (const sm of sub.samples.slice(0, 8)) {
+       const box = document.createElement('div');
+       box.className = 'sample-thumb';
+       const img = document.createElement('img');
+       img.src = '/subjects/' + sub.subject_id + '/samples/' + sm.sample_id + '/image';
+       img.alt = 'Mẫu mặt';
+       img.title = (sm.source || '') + (sm.quality_score ? (' · ' + Math.round(sm.quality_score * 100) + '%') : '');
+       const del = document.createElement('button');
+       del.type = 'button';
+       del.className = 'sample-del';
+       del.textContent = '×';
+       del.title = 'Xóa mẫu này';
+       del.onclick = async () => {
+         const r = await fetch('/subjects/' + sub.subject_id + '/samples/' + sm.sample_id, {method: 'DELETE'});
+         if (r.ok) await loadSubjects();
+       };
+       box.append(img, del);
+       stripEl.append(box);
+     }
+     card.append(stripEl);
+   }
+   list.append(card);
+ }
+}
+
+async function loadSubjects() {
+ try {
+   const res = await fetch('/subjects');
+   if (res.ok) {
+     subjectsList = await res.json();
+     renderSubjectsUI();
+     syncCareSubjectSelector();
+   }
+ } catch {}
+}
+
+// --- Routine 24h (#4), Behavior Drift (#5), Care Suggestions (#6) & GPS Context ---
+let careSubjectId = null;
+const careSel = document.getElementById('care-subject-select');
+const careDayInput = document.getElementById('care-day-input');
+const PRESENCE_TEXT = {
+ at_home: 'Ở nhà (hỗ trợ nhận khi chỉ có 1 người)',
+ just_arrived: 'Vừa về nhà (tự gắn khi bước vào 1 mình kể cả quay lưng)',
+ away: 'Đang đi vắng (chặn gán nhầm người khác ở nhà)',
+ unknown: 'Chưa có tín hiệu GPS (chạy thuần nhận diện khuôn mặt)',
+};
+const SEV_LABEL = {high: 'Mức cao', warning: 'Cảnh báo', info: 'Thông tin'};
+const PRIO_LABEL = {urgent: 'Khẩn cấp', high: 'Ưu tiên cao', medium: 'Trung bình', low: 'Ổn định'};
+
+function todayIsoLocal() {
+ const d = new Date();
+ const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+ return y + '-' + m + '-' + dd;
+}
+careDayInput.value = todayIsoLocal();
+
+function syncCareSubjectSelector() {
+ const monitored = subjectsList.filter(s => s.active && s.role === 'monitored');
+ const hasDemo = subjectsList.some(s => s.is_demo);
+ document.getElementById('btn-clear-demo').hidden = !hasDemo;
+ careSel.replaceChildren();
+ if (!monitored.length) {
+   const opt = document.createElement('option');
+   opt.value = '';
+   opt.textContent = 'Chưa có người theo dõi';
+   careSel.append(opt);
+   careSubjectId = null;
+   document.getElementById('gps-bar').hidden = true;
+   document.getElementById('care-empty').hidden = false;
+   document.getElementById('care-content').hidden = true;
+   return;
+ }
+ for (const s of monitored) {
+   const opt = document.createElement('option');
+   opt.value = s.subject_id;
+   opt.textContent = s.name;
+   careSel.append(opt);
+ }
+ if (!careSubjectId || !monitored.some(s => s.subject_id === careSubjectId)) {
+   careSubjectId = monitored[0].subject_id;
+ }
+ careSel.value = careSubjectId;
+ updateGpsBar();
+ loadCareReport();
+}
+
+function updateGpsBar() {
+ const sub = subjectsList.find(s => s.subject_id === careSubjectId);
+ const bar = document.getElementById('gps-bar');
+ if (!sub) { bar.hidden = true; return; }
+ bar.hidden = false;
+ const st = sub.presence_state || 'unknown';
+ for (const b of bar.querySelectorAll('.gps-btn')) {
+   b.setAttribute('aria-pressed', String(b.dataset.presence === st));
+ }
+ document.getElementById('gps-status-note').textContent = PRESENCE_TEXT[st] || '';
+}
+
+for (const b of document.querySelectorAll('#gps-bar .gps-btn')) {
+ b.onclick = async () => {
+   if (!careSubjectId) return;
+   const state = b.dataset.presence;
+   const res = await fetch('/subjects/' + careSubjectId + '/presence', {
+     method: 'PUT', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({state, source: 'gps+wifi', confidence: 0.92, ttl_seconds: 1800}),
+   });
+   if (res.ok) {
+     await loadSubjects();
+   }
+ };
+}
+
+function renderCareReport(rep) {
+ document.getElementById('care-empty').hidden = true;
+ document.getElementById('care-content').hidden = false;
+ const t = rep.today || {}, b = rep.baseline || {};
+ const kpis = document.getElementById('care-kpis');
+ kpis.replaceChildren();
+
+ const actPct = b.sufficient && b.median_active_s > 0
+   ? Math.round((t.active_s - b.median_active_s) / b.median_active_s * 100) : null;
+ const sedDelta = b.sufficient
+   ? Math.round((t.sedentary_ratio - b.median_sedentary_ratio) * 100) : null;
+ const wakeLate = b.sufficient && t.first_active_minute != null && b.median_wake_minute != null
+   ? (t.first_active_minute - b.median_wake_minute) : null;
+
+ const cards = [
+   {
+     lbl: 'Vận động (Đứng & Đi)',
+     val: fmtDur(t.active_s),
+     sub: b.sufficient
+       ? ('Nền ' + b.days_count + ' ngày: ' + fmtDur(b.median_active_s) + (actPct !== null ? (' (' + (actPct > 0 ? '+' : '') + actPct + '%)') : ''))
+       : ('Đang gom dữ liệu nền (' + (b.days_count || 0) + '/3 ngày)'),
+     cls: actPct !== null && actPct <= -50 ? 'high' : (actPct !== null && actPct <= -35 ? 'warn' : ''),
+   },
+   {
+     lbl: 'Ngồi & Nằm nghỉ',
+     val: t.observed_s > 0 ? (Math.round(t.sedentary_ratio * 100) + '%') : '—',
+     sub: b.sufficient
+       ? (fmtDur(t.sedentary_s) + ' · Nền ' + Math.round(b.median_sedentary_ratio * 100) + '%' + (sedDelta ? (' (' + (sedDelta > 0 ? '+' : '') + sedDelta + 'đ%)') : ''))
+       : ('Tổng ngồi/nghỉ: ' + fmtDur(t.sedentary_s)),
+     cls: sedDelta !== null && sedDelta >= 18 ? 'high' : (sedDelta !== null && sedDelta >= 12 ? 'warn' : ''),
+   },
+   {
+     lbl: 'Bắt đầu sinh hoạt sáng',
+     val: t.first_active_time || '—',
+     sub: b.median_wake_time
+       ? ('Thói quen: ' + b.median_wake_time + (wakeLate && Math.abs(wakeLate) >= 20 ? (' (' + (wakeLate > 0 ? '+' : '') + wakeLate + 'p)') : ''))
+       : 'Chưa đủ dữ liệu buổi sáng',
+     cls: wakeLate !== null && wakeLate >= 120 ? 'high' : (wakeLate !== null && wakeLate >= 60 ? 'warn' : ''),
+   },
+   {
+     lbl: 'Đứng lên – Ngồi xuống',
+     val: String(t.sit_to_stand_count || 0) + ' lần',
+     sub: b.sufficient
+       ? ('Thói quen: ~' + Math.round(b.median_sit_to_stand) + ' lần/ngày · Đêm: ' + fmtDur(t.night_active_s))
+       : ('Quan sát hôm nay: ' + fmtDur(t.observed_s)),
+     cls: t.night_active_s >= 900 ? 'warn' : '',
+   },
+ ];
+ for (const c of cards) {
+   const el = document.createElement('div');
+   el.className = 'kpi-card';
+   el.innerHTML = '<span class="k-lbl"></span><span class="k-val"></span><span class="k-sub"></span>';
+   el.querySelector('.k-lbl').textContent = c.lbl;
+   el.querySelector('.k-val').textContent = c.val;
+   const subEl = el.querySelector('.k-sub');
+   subEl.textContent = c.sub;
+   if (c.cls) subEl.classList.add(c.cls);
+   kpis.append(el);
+ }
+
+ // 24-hour routine bar chart (today gold vs baseline translucent mint)
+ const hNow = t.hourly_active_s || Array(24).fill(0);
+ const hBase = b.hourly_typical_active_s || Array(24).fill(0);
+ const maxSec = Math.max(300, ...hNow, ...hBase);
+ const bars = document.getElementById('care-h24');
+ bars.replaceChildren();
+ for (let hr = 0; hr < 24; hr++) {
+   const col = document.createElement('div');
+   col.className = 'h24-col';
+   const nowS = hNow[hr] || 0, baseS = hBase[hr] || 0;
+   col.title = String(hr).padStart(2, '0') + 'h: Hôm nay ' + fmtDur(nowS) + ' · Thói quen nền ' + fmtDur(baseS);
+   const stack = document.createElement('div');
+   stack.className = 'h24-stack';
+   if (baseS > 0) {
+     const bBar = document.createElement('div');
+     bBar.className = 'h24-base';
+     bBar.style.height = Math.max(4, Math.round(baseS / maxSec * 100)) + '%';
+     stack.append(bBar);
+   }
+   if (nowS > 0) {
+     const nBar = document.createElement('div');
+     nBar.className = 'h24-now' + (hr < 5 ? ' night' : '');
+     nBar.style.height = Math.max(4, Math.round(nowS / maxSec * 100)) + '%';
+     stack.append(nBar);
+   }
+   const lbl = document.createElement('span');
+   lbl.className = 'h24-hr';
+   lbl.textContent = hr % 2 === 0 ? String(hr).padStart(2, '0') : '';
+   col.append(stack, lbl);
+   bars.append(col);
+ }
+
+ // Drift alerts (#5)
+ const drifts = rep.drifts || [];
+ document.getElementById('drift-badge').textContent = drifts.length ? (drifts.length + ' dấu hiệu') : 'Ổn định';
+ const driftBox = document.getElementById('care-drifts');
+ driftBox.replaceChildren();
+ if (!drifts.length) {
+   const okCard = document.createElement('div');
+   okCard.className = 'drift-card';
+   okCard.innerHTML = '<b>Chưa ghi nhận thay đổi bất thường</b><small></small>';
+   okCard.querySelector('small').textContent = b.sufficient
+     ? 'Lịch trình hôm nay nằm trong biên độ bình thường so với ' + b.days_count + ' ngày nền.'
+     : 'Cần đủ tối thiểu 3 ngày theo dõi để so sánh độ lệch thói quen cá nhân.';
+   driftBox.append(okCard);
+ } else {
+   for (const d of drifts) {
+     const el = document.createElement('div');
+     el.className = 'drift-card sev-' + (d.severity || 'warning');
+     el.innerHTML = '<div class="row" style="justify-content:space-between"><b></b><span class="badge-mini"></span></div><small></small>';
+     el.querySelector('b').textContent = d.title;
+     el.querySelector('.badge-mini').textContent = SEV_LABEL[d.severity] || d.severity;
+     el.querySelector('small').textContent = d.summary;
+     driftBox.append(el);
+   }
+ }
+
+ // Care suggestions (#6)
+ const sugs = rep.suggestions || [];
+ document.getElementById('sug-badge').textContent = sugs.length + ' gợi ý';
+ const sugBox = document.getElementById('care-suggestions');
+ sugBox.replaceChildren();
+ let disc = '';
+ for (const s of sugs) {
+   disc = s.disclaimer || disc;
+   const el = document.createElement('div');
+   el.className = 'sug-card prio-' + (s.priority || 'low');
+   el.innerHTML = '<div class="row" style="justify-content:space-between"><b></b><span class="badge-mini"></span></div><div class="sug-act" style="font-size:13px;color:#e6f1ef"></div><small></small>';
+   el.querySelector('b').textContent = s.title;
+   el.querySelector('.badge-mini').textContent = PRIO_LABEL[s.priority] || s.priority;
+   el.querySelector('.sug-act').textContent = s.action;
+   el.querySelector('small').textContent = 'Cơ sở: ' + s.rationale;
+   sugBox.append(el);
+ }
+ document.getElementById('care-disclaimer').textContent = disc;
+}
+
+async function loadCareReport() {
+ if (!careSubjectId) return;
+ const day = careDayInput.value || todayIsoLocal();
+ const tz = -new Date().getTimezoneOffset();
+ try {
+   const res = await fetch('/subjects/' + careSubjectId + '/care-report?day=' + encodeURIComponent(day) + '&tz_offset_minutes=' + tz);
+   if (res.ok) renderCareReport(await res.json());
+ } catch {}
+}
+
+careSel.onchange = () => { careSubjectId = careSel.value || null; updateGpsBar(); loadCareReport(); };
+careDayInput.onchange = () => loadCareReport();
+document.getElementById('btn-seed-demo').onclick = async () => {
+ const btn = document.getElementById('btn-seed-demo');
+ btn.disabled = true;
+ try {
+   const tz = -new Date().getTimezoneOffset();
+   const res = await fetch('/demo/seed-routine?tz_offset_minutes=' + tz, {method: 'POST'});
+   if (res.ok) {
+     const data = await res.json();
+     careSubjectId = data.subject_id;
+     careDayInput.value = data.day;
+     await loadSubjects();
+   }
+ } finally {
+   btn.disabled = false;
+ }
+};
+document.getElementById('btn-clear-demo').onclick = async () => {
+ const res = await fetch('/demo/seed-routine', {method: 'DELETE'});
+ if (res.ok) {
+   await loadSubjects();
+ }
+};
+setInterval(() => { if (careSubjectId) loadCareReport(); }, 20000);
+
+async function ensureSubjectId() {
+ const name = subNameInput.value.trim();
+ if (!name) {
+   setScanMsg('Vui lòng nhập tên người cần theo dõi trước.', 'err');
+   subNameInput.focus();
+   return null;
+ }
+ const payload = {name, role: subRoleSelect.value, color: selectedColor};
+ if (selectedSubjectId) {
+   const res = await fetch('/subjects/' + selectedSubjectId, {
+     method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload),
+   });
+   if (!res.ok) { setScanMsg('Lỗi cập nhật hồ sơ.', 'err'); return null; }
+   const updated = await res.json();
+   await loadSubjects();
+   selectSubjectForEdit(updated);
+   return updated.subject_id;
+ }
+ const res = await fetch('/subjects', {
+   method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload),
+ });
+ if (!res.ok) { setScanMsg('Không thể tạo hồ sơ mới.', 'err'); return null; }
+ const created = await res.json();
+ await loadSubjects();
+ selectSubjectForEdit(created);
+ return created.subject_id;
+}
+
+document.getElementById('btn-save-subject').onclick = async () => {
+ const sid = await ensureSubjectId();
+ if (sid) setScanMsg('Đã lưu hồ sơ. Hãy quét 1–3 góc mặt để camera bắt đầu nhận diện!', 'ok');
+};
+
+function stopWebcam() {
+ if (webcamStream) {
+   for (const t of webcamStream.getTracks()) t.stop();
+   webcamStream = null;
+ }
+ const vid = document.getElementById('webcam-video');
+ vid.srcObject = null;
+ vid.hidden = true;
+ document.getElementById('webcam-guide').hidden = true;
+ document.getElementById('webcam-placeholder').hidden = false;
+ document.getElementById('btn-start-webcam').textContent = 'Bật Webcam';
+}
+
+async function startWebcam(silent = false) {
+ if (webcamStream) return true;
+ if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+   setScanMsg('Trình duyệt không hỗ trợ Webcam tại địa chỉ này. Hãy mở http://localhost:8080 hoặc dùng tab Tải ảnh mặt / Chọn từ Camera.', 'err');
+   return false;
+ }
+ if (!silent) setScanMsg('Đang mở Webcam… (nếu trình duyệt hỏi quyền Camera, hãy bấm Cho phép)');
+ try {
+   try {
+     webcamStream = await navigator.mediaDevices.getUserMedia({
+       video: {width: {ideal: 640}, height: {ideal: 480}, facingMode: 'user'},
+       audio: false,
+     });
+   } catch (firstErr) {
+     if (firstErr && (firstErr.name === 'OverconstrainedError' || firstErr.name === 'ConstraintNotSatisfiedError')) {
+       webcamStream = await navigator.mediaDevices.getUserMedia({video: true, audio: false});
+     } else {
+       throw firstErr;
+     }
+   }
+   const vid = document.getElementById('webcam-video');
+   vid.srcObject = webcamStream;
+   vid.hidden = false;
+   document.getElementById('webcam-guide').hidden = false;
+   document.getElementById('webcam-placeholder').hidden = true;
+   document.getElementById('btn-start-webcam').textContent = 'Tắt Webcam';
+   await vid.play().catch(() => {});
+   // Wait briefly for camera metadata so videoWidth/videoHeight are ready before snapping.
+   const t0 = performance.now();
+   while (!vid.videoWidth && (performance.now() - t0) < 2500) {
+     await new Promise(r => setTimeout(r, 80));
+   }
+   setScanMsg('Webcam đã bật! Đưa mặt vào vòng oval rồi bấm "Chụp & Quét mặt".', 'ok');
+   return true;
+ } catch (err) {
+   stopWebcam();
+   const name = (err && err.name) || '';
+   if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+     setScanMsg('Trình duyệt đang chặn quyền Camera. Bấm biểu tượng ⓘ bên trái thanh địa chỉ → Camera → Cho phép (và bật quyền Camera cho Chrome trong Cài đặt macOS), hoặc dùng tab Tải ảnh mặt / Chọn từ Camera.', 'err');
+   } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+     setScanMsg('Không tìm thấy Webcam trên máy. Hãy chuyển sang tab Tải ảnh mặt hoặc Chọn từ Camera.', 'err');
+   } else if (name === 'NotReadableError' || name === 'TrackStartError') {
+     setScanMsg('Webcam đang bị ứng dụng khác (Zoom/Meet/FaceTime) sử dụng. Hãy tắt ứng dụng đó rồi bấm Bật Webcam lại.', 'err');
+   } else {
+     setScanMsg('Không mở được Webcam (' + (name || 'lỗi không xác định') + '). Hãy thử tab Tải ảnh mặt hoặc Chọn từ Camera.', 'err');
+   }
+   return false;
+ }
+}
+
+document.getElementById('btn-start-webcam').onclick = async () => {
+ if (webcamStream) { stopWebcam(); setScanMsg('Đã tắt Webcam.'); return; }
+ await startWebcam(false);
+};
+
+document.getElementById('btn-snap-webcam').onclick = async () => {
+ const btn = document.getElementById('btn-snap-webcam');
+ if (btn.disabled) return;
+ // If user clicked "Chụp & Quét mặt" before starting webcam, open webcam right away instead of doing nothing.
+ if (!webcamStream) {
+   await startWebcam(false);
+   return;
+ }
+ const vid = document.getElementById('webcam-video');
+ if (!vid.videoWidth || !vid.videoHeight) {
+   setScanMsg('Webcam đang khởi động, đợi 1 giây rồi bấm Chụp & Quét mặt lại nhé.', 'err');
+   return;
+ }
+ btn.disabled = true;
+ try {
+   const sid = await ensureSubjectId();
+   if (!sid) return;
+   const c = document.createElement('canvas');
+   c.width = vid.videoWidth; c.height = vid.videoHeight;
+   c.getContext('2d').drawImage(vid, 0, 0);
+   const b64 = c.toDataURL('image/jpeg', 0.90);
+   const box = document.getElementById('webcam-box');
+   if (box) { box.style.borderColor = '#fbbf24'; setTimeout(() => { box.style.borderColor = ''; }, 280); }
+   setScanMsg('Đang phân tích khuôn mặt…');
+   const res = await fetch('/subjects/' + sid + '/scan', {
+     method: 'POST', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({image_base64: b64, source: 'webcam'}),
+   });
+   const data = await res.json().catch(() => ({}));
+   if (res.ok) {
+     setScanMsg((data.message || 'Đã lưu mẫu mặt!') + ' (Tổng: ' + data.sample_count + ' mẫu — có thể xoay nhẹ góc mặt chụp thêm).', 'ok');
+     await loadSubjects();
+     if (mode !== 'ai') select('ai');
+   } else {
+     setScanMsg(data.detail || 'Không nhận diện được khuôn mặt rõ.', 'err');
+   }
+ } catch {
+   setScanMsg('Lỗi kết nối tới máy chủ khi quét khuôn mặt.', 'err');
+ } finally {
+   btn.disabled = false;
+ }
+};
+
+document.getElementById('upload-face-input').onchange = async (e) => {
+ const files = [...(e.target.files || [])];
+ e.target.value = '';
+ if (!files.length) return;
+ const sid = await ensureSubjectId();
+ if (!sid) return;
+ let okCount = 0, lastErr = '';
+ setScanMsg('Đang quét ' + files.length + ' ảnh…');
+ for (const f of files.slice(0, 6)) {
+   const b64 = await new Promise((resolve) => {
+     const fr = new FileReader();
+     fr.onload = () => resolve(String(fr.result || ''));
+     fr.onerror = () => resolve('');
+     fr.readAsDataURL(f);
+   });
+   if (!b64) continue;
+   const res = await fetch('/subjects/' + sid + '/scan', {
+     method: 'POST', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({image_base64: b64, source: 'upload'}),
+   });
+   if (res.ok) okCount++;
+   else {
+     const d = await res.json().catch(() => ({}));
+     lastErr = d.detail || 'Không tìm thấy mặt rõ';
+   }
+ }
+ await loadSubjects();
+ if (okCount > 0) {
+   setScanMsg('Đã quét thành công ' + okCount + '/' + files.length + ' ảnh chân dung!', 'ok');
+   if (mode !== 'ai') select('ai');
+ } else {
+   setScanMsg(lastErr || 'Không tìm thấy khuôn mặt rõ trong các ảnh đã chọn.', 'err');
+ }
+};
+
+async function loadEnrollTracks() {
+ const cid = document.getElementById('enroll-cam-select').value;
+ const box = document.getElementById('enroll-tracks');
+ if (!cid) { box.innerHTML = '<small>Chưa có camera nào.</small>'; return; }
+ box.innerHTML = '<small>Đang chụp khung hình rõ nét từ ' + titleById(cid) + '…</small>';
+ try {
+   const res = await fetch('/enroll/tracks/' + encodeURIComponent(cid));
+   if (!res.ok) {
+     const d = await res.json().catch(() => ({}));
+     box.innerHTML = '<small>' + (d.detail || 'Camera chưa sẵn sàng.') + '</small>';
+     return;
+   }
+   const data = await res.json();
+   box.replaceChildren();
+   if (!data.tracks || !data.tracks.length) {
+     box.innerHTML = '<small>Chưa phát hiện ai trên khung hình camera này.</small>';
+     return;
+   }
+   for (const tr of data.tracks) {
+     const card = document.createElement('div');
+     card.className = 'track-card';
+     const img = document.createElement('img');
+     img.src = tr.thumb_b64;
+     img.alt = 'Track #' + tr.track_id;
+     const info = document.createElement('small');
+     info.textContent = (tr.subject_name ? ('★ ' + tr.subject_name) : ('#' + tr.track_id)) + (tr.activity ? (' · ' + (ACT_LABEL[tr.activity] || tr.activity)) : '');
+     const btn = document.createElement('button');
+     btn.type = 'button';
+     btn.className = 'sm ok';
+     btn.textContent = 'Chọn người này';
+     btn.onclick = async () => {
+       const sid = await ensureSubjectId();
+       if (!sid) return;
+       setScanMsg('Đang chụp mẫu mặt & trang phục từ camera…');
+       const r = await fetch('/subjects/' + sid + '/enroll-track', {
+         method: 'POST', headers: {'Content-Type': 'application/json'},
+         body: JSON.stringify({camera_id: cid, track_id: tr.track_id, box: tr.box || null}),
+       });
+       const out = await r.json().catch(() => ({}));
+       if (r.ok) {
+         setScanMsg(out.message || 'Đã khóa người theo dõi!', 'ok');
+         await loadSubjects();
+         if (mode !== 'ai') select('ai');
+       } else {
+         setScanMsg(out.detail || 'Không lấy được mẫu từ người này.', 'err');
+       }
+     };
+     card.append(img, info, btn);
+     box.append(card);
+   }
+ } catch {
+   box.innerHTML = '<small>Lỗi kết nối khi lấy khung hình camera.</small>';
+ }
+}
+document.getElementById('btn-refresh-tracks').onclick = loadEnrollTracks;
+document.getElementById('enroll-cam-select').onchange = loadEnrollTracks;
+
+for (const tabBtn of document.querySelectorAll('.scan-tab')) {
+ tabBtn.onclick = () => {
+   const target = tabBtn.dataset.tab;
+   for (const b of document.querySelectorAll('.scan-tab')) b.setAttribute('aria-pressed', String(b === tabBtn));
+   for (const p of document.querySelectorAll('.tab-pane')) p.classList.toggle('active', p.id === 'tab-' + target);
+   if (target !== 'webcam') stopWebcam();
+   if (target === 'webcam') startWebcam(true);
+   if (target === 'camera') loadEnrollTracks();
+ };
+}
+
+function openSubjectModal(sub = null) {
+ selectSubjectForEdit(sub);
+ setScanMsg('');
+ subModal.classList.add('open');
+ loadSubjects();
+ const activeTab = document.querySelector('.scan-tab[aria-pressed=true]')?.dataset.tab;
+ if (activeTab === 'webcam') startWebcam(true);
+ if (activeTab === 'camera') loadEnrollTracks();
+}
+function closeSubjectModal() {
+ stopWebcam();
+ subModal.classList.remove('open');
+}
+document.getElementById('btn-subjects').onclick = () => openSubjectModal(null);
+document.getElementById('subject-modal-close').onclick = closeSubjectModal;
+subModal.onclick = e => { if (e.target === subModal) closeSubjectModal(); };
+
+select(mode);
+loadSubjects();
+syncCameras();
+syncActivitySummaries();
+
+const modal=document.getElementById('modal'), modalImg=document.getElementById('modal-img'), modalTitle=document.getElementById('modal-title');
+function openSnapshot(src, caption){modalImg.src=src;modalTitle.textContent=caption;modal.classList.add('open');}
+function closeSnapshot(){modal.classList.remove('open');modalImg.removeAttribute('src');}
+document.getElementById('modal-close').onclick=closeSnapshot;
+modal.onclick=e=>{if(e.target===modal)closeSnapshot();};
+window.addEventListener('beforeunload', () => {
+ for (const cid of [...audioSessions.keys()]) stopTwoWayAudio(cid, true);
+});
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+   if(subModal.classList.contains('open')) closeSubjectModal();
+   else if(modal.classList.contains('open')) closeSnapshot();
+   else if(zoomedId) setZoom(zoomedId);
+ }
+});
+
+let lastEventsKey='';
+async function events(){try{const response=await fetch('/events');if(!response.ok)throw Error();const rows=await response.json(),list=document.querySelector('#events');
+ const key=JSON.stringify(rows);
+ if(key!==lastEventsKey){
+  lastEventsKey=key;
+  list.replaceChildren();
+  if(!rows.length){const empty=document.createElement('li');empty.textContent='Chưa ghi nhận sự kiện.';list.append(empty);}
+  for(const row of rows){
+   const camLabel=row.display_name || titleById(row.camera_id);
+   const whoPart=row.subject_name ? (' · ★ ' + row.subject_name) : '';
+   const evLabel=row.event_type==='immobility.detected'?'Bất động kéo dài':'Nghi té ngã';
+   const caption=camLabel+whoPart+' · '+evLabel+' · '+new Date(row.occurred_at).toLocaleString('vi-VN');
+   const li=document.createElement('li');
+   const text=document.createElement('span');text.textContent=caption;li.append(text);
+   const media=document.createElement('div');media.className='ev-media';
+   if(row.has_snapshot){
+    const src='/snapshots/'+row.event_id;
+    const img=document.createElement('img');img.className='thumb';img.src=src;img.alt=caption;img.onclick=()=>openSnapshot(src,caption);
+    const btn=document.createElement('button');btn.type='button';btn.textContent='Xem ảnh';btn.onclick=()=>openSnapshot(src,caption);
+    media.append(img,btn);
+   }else{
+    const note=document.createElement('small');note.textContent='Chưa có ảnh snapshot';media.append(note);
+   }
+   li.append(media);list.append(li);
+  }
+ }
+ for(const cam of cameraList){
+   const recent=rows.find(r=>r.camera_id===cam.camera_id && Date.now()-Date.parse(r.occurred_at)<20000);
+   const name=document.querySelector('#cam-'+cam.camera_id+' .cam-title');
+   const who=recent && recent.subject_name ? (' ('+recent.subject_name+')') : '';
+   const tag=recent?(recent.event_type==='immobility.detected'?' · Bất động kéo dài'+who:' · Nghi té ngã'+who):'';
+   if(name){name.textContent=labelOf(cam)+tag;name.classList.toggle('alarm',Boolean(recent));}
+ }}
+ catch{lastEventsKey='';document.querySelector('#events').textContent='Đang kết nối lại với dịch vụ sự kiện.';}finally{setTimeout(events,2000);}}
+events();
+</script></html>

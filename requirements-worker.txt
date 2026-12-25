@@ -1,0 +1,5 @@
+-r requirements.txt
+opencv-python-headless==4.11.0.86
+numpy==2.2.6
+torch==2.7.0
+torchvision==0.22.0

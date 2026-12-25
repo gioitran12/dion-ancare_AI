@@ -1,0 +1,10 @@
+algorithm,label,total_distance_m,unobserved_gap_distance_m,matched_route_distance_m,stationary_drift_distance_m,mean_displacement_from_raw_m,max_displacement_from_raw_m,p95_displacement_from_raw_m,points_retained,points_modified,points_dropped,processing_time_ms,map_match_confidence,matched_points,pruned_parallel_alley_points,polylines_count
+raw,Raw GPS (Gốc),68408.06,0.0,,274.89,0.0,0.0,0.0,2689,0,0,36.465,,0,0,0
+phase1_rules,Phase 1 (Accuracy + Speed),68408.06,0.0,,274.89,0.0,0.0,0.0,2689,0,0,61.509,,0,0,0
+moving_average,Moving Average (Causal ENU),68221.03,0.0,,204.99,25.405,69.424,56.094,2689,2671,0,100.778,,0,0,0
+median,Median Filter (Causal ENU),68306.47,0.0,,208.87,25.417,72.428,65.375,2689,2595,0,66.255,,0,0,0
+kalman_standard,Standard 2D Kalman (Fixed R),68593.49,0.0,,272.76,1.119,28.401,3.444,2689,2688,0,762.598,,0,0,0
+kalman_adaptive,Adaptive-R 2D Kalman,68681.87,0.0,,275.27,2.146,49.82,7.091,2689,2688,0,684.012,,0,0,0
+kalman_adaptive_drift,Adaptive-R Kalman + DriftGuard,68474.69,0.0,,112.06,2.693,49.82,7.376,2689,2688,0,636.019,,0,0,0
+map_matching,Local HMM Map Matching,68436.57,0.0,906.51,274.89,0.098,9.951,0.0,2689,60,0,100.244,0.019,60,0,2
+kalman_adaptive_map_matching,Adaptive-R Kalman + Map Matching,68702.88,0.0,934.66,275.27,2.183,49.82,7.156,2689,2686,0,874.929,0.019,55,2,1

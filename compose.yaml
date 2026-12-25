@@ -1,0 +1,63 @@
+x-base: &base
+  build:
+    context: .
+    target: base
+  environment: &db
+    DATABASE_URL: postgresql+psycopg://ancare:${POSTGRES_PASSWORD:?init_env}@postgres/ancare
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ancare
+      POSTGRES_DB: ancare
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?init_env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ancare -d ancare"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *base
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: alembic upgrade head
+  api:
+    <<: *base
+    environment:
+      <<: *db
+      API_TOKEN: ${API_TOKEN:?init_env}
+    command: uvicorn ancare.api.main:app --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  worker:
+    <<: *base
+    build: {context: ., target: worker}
+    env_file: .env
+    environment:
+      <<: *db
+      TORCH_HOME: /models
+      OPENCV_LOG_LEVEL: SILENT
+    volumes: ["./media:/media:ro", "weights:/models"]
+    command: python -m ancare.workers.camera
+    stop_grace_period: 15s
+    restart: on-failure
+  dispatcher:
+    <<: *base
+    environment:
+      <<: *db
+      WEBHOOK_URL: ${WEBHOOK_URL:-}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:?init_env}
+    command: python -m ancare.delivery.dispatcher
+    restart: on-failure
+volumes:
+  pgdata:
+  weights:

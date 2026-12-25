@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="70" y="26" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="#0f172a">Sai so uoc tinh (accuracy_m) theo thoi gian — Du lieu GPS that</text>
+<text x="70" y="44" font-family="Segoe UI, Arial" font-size="11.5" fill="#64748b">Luu y: Day la sai so do thiet bi/OS uoc luong, KHONG phai sai so thuc te so voi ground truth</text>
+<line x1="70" y1="324.0" x2="830" y2="324.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="328.0" text-anchor="end" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">0.0</text>
+<line x1="70" y1="270.8" x2="830" y2="270.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="274.8" text-anchor="end" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">11.2</text>
+<line x1="70" y1="217.6" x2="830" y2="217.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="221.6" text-anchor="end" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">22.4</text>
+<line x1="70" y1="164.4" x2="830" y2="164.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="168.4" text-anchor="end" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">33.6</text>
+<line x1="70" y1="111.2" x2="830" y2="111.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="115.2" text-anchor="end" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">44.8</text>
+<line x1="70" y1="58.0" x2="830" y2="58.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="62.0" text-anchor="end" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">56.0</text>
+<line x1="70.0" y1="58" x2="70.0" y2="324" stroke="#f1f5f9" stroke-width="1"/>
+<text x="70.0" y="342" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">0.0</text>
+<line x1="222.0" y1="58" x2="222.0" y2="324" stroke="#f1f5f9" stroke-width="1"/>
+<text x="222.0" y="342" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">4.2</text>
+<line x1="374.0" y1="58" x2="374.0" y2="324" stroke="#f1f5f9" stroke-width="1"/>
+<text x="374.0" y="342" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">8.4</text>
+<line x1="526.0" y1="58" x2="526.0" y2="324" stroke="#f1f5f9" stroke-width="1"/>
+<text x="526.0" y="342" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">12.5</text>
+<line x1="678.0" y1="58" x2="678.0" y2="324" stroke="#f1f5f9" stroke-width="1"/>
+<text x="678.0" y="342" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">16.7</text>
+<line x1="830.0" y1="58" x2="830.0" y2="324" stroke="#f1f5f9" stroke-width="1"/>
+<text x="830.0" y="342" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">20.9</text>
+<line x1="70" y1="58" x2="70" y2="324" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="70" y1="324" x2="830" y2="324" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="450.0" y="368" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">Thoi gian tu luc bat dau (phut)</text>
+<text x="18" y="191.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155" transform="rotate(-90 18 191.0)">accuracy_m (met)</text>
+<line x1="70" y1="276.5" x2="830" y2="276.5" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="826" y="272.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="10" fill="#0d9488">EXCELLENT (10m)</text>
+<line x1="70" y1="181.5" x2="830" y2="181.5" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="826" y="177.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="10" fill="#0284c7">GOOD (30m)</text>
+<line x1="70" y1="86.5" x2="830" y2="86.5" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="826" y="82.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="10" fill="#d97706">MEDIUM (50m)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="70.0,157.8 70.6,157.8 137.2,157.8 138.0,157.8 146.4,157.8 150.3,157.8 154.7,157.8 162.0,134.0 165.9,157.8 173.4,151.9 180.8,157.8 187.9,157.8 195.2,157.8 202.4,157.8 209.7,157.8 216.9,157.8 224.2,157.8 231.5,157.8 235.5,157.8 239.4,157.8 243.3,157.8 247.3,157.8 251.3,157.8 255.3,157.8 259.2,157.8 263.1,157.8 267.0,157.8 270.9,157.8 274.8,157.8 278.7,157.8 282.6,157.8 286.5,157.8 291.1,105.1 296.2,157.8 301.3,157.8 305.3,97.2 310.4,157.8 314.4,157.8 318.4,157.8 322.4,157.8 325.2,272.9 327.6,303.2 330.0,303.5 333.1,301.8 335.5,303.0 337.9,304.6 340.4,302.8 343.4,301.1 345.8,301.2 348.8,301.3 351.8,301.3 354.3,301.3 356.7,301.3 359.7,301.4 362.7,301.4 365.2,301.4 368.2,301.4 370.6,301.4 373.1,301.4 376.1,301.4 378.5,301.4 381.5,301.4 384.6,301.4 387.0,301.4 389.4,301.4 392.5,301.5 394.9,301.5 397.9,301.5 400.3,301.5 403.4,301.4 406.4,301.4 408.8,301.4 411.3,301.4 414.3,301.4 417.3,301.4 419.7,301.4 422.2,301.4 425.2,301.4 427.6,301.4 430.6,301.5 433.7,301.5 436.1,301.4 439.1,301.5 441.5,301.5 444.0,301.5 447.0,301.5 449.4,301.5 451.8,301.5 454.3,301.4 457.3,301.4 471.3,301.6 512.5,301.4 524.6,301.4 604.6,291.0 631.8,273.7 634.3,261.8 653.1,250.6 690.0,230.4 728.2,263.6 774.9,231.8 822.1,269.9 830.0,270.2"/>
+<circle cx="70.0" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="70.6" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="137.2" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="138.0" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="146.4" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="150.3" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="154.7" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="162.0" cy="134.0" r="2.2" fill="#2563eb"/>
+<circle cx="165.9" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="173.4" cy="151.9" r="2.2" fill="#2563eb"/>
+<circle cx="180.8" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="187.9" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="195.2" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="202.4" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="209.7" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="216.9" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="224.2" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="231.5" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="235.5" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="239.4" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="243.3" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="247.3" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="251.3" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="255.3" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="259.2" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="263.1" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="267.0" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="270.9" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="274.8" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="278.7" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="282.6" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="286.5" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="291.1" cy="105.1" r="2.2" fill="#2563eb"/>
+<circle cx="296.2" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="301.3" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="305.3" cy="97.2" r="2.2" fill="#2563eb"/>
+<circle cx="310.4" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="314.4" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="318.4" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="322.4" cy="157.8" r="2.2" fill="#2563eb"/>
+<circle cx="325.2" cy="272.9" r="2.2" fill="#2563eb"/>
+<circle cx="327.6" cy="303.2" r="2.2" fill="#2563eb"/>
+<circle cx="330.0" cy="303.5" r="2.2" fill="#2563eb"/>
+<circle cx="333.1" cy="301.8" r="2.2" fill="#2563eb"/>
+<circle cx="335.5" cy="303.0" r="2.2" fill="#2563eb"/>
+<circle cx="337.9" cy="304.6" r="2.2" fill="#2563eb"/>
+<circle cx="340.4" cy="302.8" r="2.2" fill="#2563eb"/>
+<circle cx="343.4" cy="301.1" r="2.2" fill="#2563eb"/>
+<circle cx="345.8" cy="301.2" r="2.2" fill="#2563eb"/>
+<circle cx="348.8" cy="301.3" r="2.2" fill="#2563eb"/>
+<circle cx="351.8" cy="301.3" r="2.2" fill="#2563eb"/>
+<circle cx="354.3" cy="301.3" r="2.2" fill="#2563eb"/>
+<circle cx="356.7" cy="301.3" r="2.2" fill="#2563eb"/>
+<circle cx="359.7" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="362.7" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="365.2" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="368.2" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="370.6" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="373.1" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="376.1" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="378.5" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="381.5" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="384.6" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="387.0" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="389.4" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="392.5" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="394.9" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="397.9" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="400.3" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="403.4" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="406.4" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="408.8" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="411.3" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="414.3" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="417.3" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="419.7" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="422.2" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="425.2" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="427.6" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="430.6" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="433.7" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="436.1" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="439.1" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="441.5" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="444.0" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="447.0" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="449.4" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="451.8" cy="301.5" r="2.2" fill="#2563eb"/>
+<circle cx="454.3" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="457.3" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="471.3" cy="301.6" r="2.2" fill="#2563eb"/>
+<circle cx="512.5" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="524.6" cy="301.4" r="2.2" fill="#2563eb"/>
+<circle cx="604.6" cy="291.0" r="2.2" fill="#2563eb"/>
+<circle cx="631.8" cy="273.7" r="2.2" fill="#2563eb"/>
+<circle cx="634.3" cy="261.8" r="2.2" fill="#2563eb"/>
+<circle cx="653.1" cy="250.6" r="2.2" fill="#2563eb"/>
+<circle cx="690.0" cy="230.4" r="2.2" fill="#2563eb"/>
+<circle cx="728.2" cy="263.6" r="2.2" fill="#2563eb"/>
+<circle cx="774.9" cy="231.8" r="2.2" fill="#2563eb"/>
+<circle cx="822.1" cy="269.9" r="2.2" fill="#2563eb"/>
+<circle cx="830.0" cy="270.2" r="2.2" fill="#2563eb"/>
+<rect x="80" y="44" width="12" height="4" fill="#2563eb"/>
+<text x="96" y="49" font-family="Segoe UI, Arial" font-size="10.5" fill="#334155">accuracy_m (m)</text>
+</svg>

@@ -1,0 +1,2 @@
+﻿session_id,elderly_id,device_id,device_name,home_geofence_name,started_at,due_at,returned_at,status,actual_absence_minutes,elapsed_minutes,alert_created_at,notes
+7e5e4d9f-deaf-4f09-aac8-1145496b75f4,ELDER_SYNTH_DEMO,4e9a69d5-fc7f-4652-a0b0-6a4188eae863,Synthetic Elder Demo,Nhà riêng Synthetic,2026-12-14T07:25:59.920753+00:00,2026-12-14T09:25:59.920753+00:00,2026-12-14T09:39:29.920753+00:00,RETURNED,133.5,133.5,2026-12-14T09:40:00.101942+00:00,Đã trở về Nhà riêng Synthetic sau 2 giờ 14 phút.

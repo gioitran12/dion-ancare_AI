@@ -1,0 +1,60 @@
+x-camera: &camera
+  build: {context: ., target: worker_rtm}
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+  restart: unless-stopped
+  stop_grace_period: 15s
+  command: python -m ancare.workers.camera
+  volumes: ["weights:/models", "preview:/preview", "./snapshots:/snapshots"]
+x-env: &camera-env
+  DATABASE_URL: postgresql+psycopg://ancare:${POSTGRES_PASSWORD:?}@postgres/ancare
+  TORCH_HOME: /models
+  OPENCV_FFMPEG_CAPTURE_OPTIONS: "rtsp_transport;tcp|fflags;discardcorrupt|flags;low_delay|max_delay;500000|stimeout;10000000"
+  OPENCV_LOG_LEVEL: SILENT
+  OMP_NUM_THREADS: "2"
+  ONNX_INTRA_THREADS: "2"
+  POSE_MODEL: rtmpose-s
+  AI_MAX_WIDTH: "960"
+  AI_TARGET_FPS: "6"
+  LIVE_PREVIEW_FPS: "25"
+  PREVIEW_DIR: /preview
+  SNAPSHOT_DIR: /snapshots
+services:
+  api:
+    environment:
+      CAM_SOURCE_OFFICE1: ${CAM_SOURCE_OFFICE1:?}
+      CAM_SOURCE_OFFICE2: ${CAM_SOURCE_OFFICE2:?}
+  office1:
+    <<: *camera
+    environment:
+      <<: *camera-env
+      CAMERA_ID: office-01
+      CAM_SOURCE_OFFICE1: ${CAM_SOURCE_OFFICE1:?}
+  office2:
+    <<: *camera
+    environment:
+      <<: *camera-env
+      CAMERA_ID: office-02
+      CAM_SOURCE_OFFICE2: ${CAM_SOURCE_OFFICE2:?}
+  monitor:
+    build: {context: ., target: monitor}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    environment:
+      DATABASE_URL: postgresql+psycopg://ancare:${POSTGRES_PASSWORD:?}@postgres/ancare
+      PREVIEW_DIR: /preview
+      SNAPSHOT_DIR: /snapshots
+      CAM_SOURCE_OFFICE1: ${CAM_SOURCE_OFFICE1:?}
+      CAM_SOURCE_OFFICE2: ${CAM_SOURCE_OFFICE2:?}
+    volumes: ["weights:/models", "preview:/preview", "./snapshots:/snapshots:ro"]
+    ports: ["127.0.0.1:8080:8080"]
+    command: uvicorn ancare.monitor.server:app --host 0.0.0.0 --port 8080 --no-access-log
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  preview:
+    driver: local
+    driver_opts: {type: tmpfs, device: tmpfs, o: "size=16m"}
